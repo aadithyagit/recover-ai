@@ -1,0 +1,501 @@
+payment_id,customer_id,customer_name,amount,currency,payment_method,status,failure_code,failure_reason,failure_category,attempt_count,created_at,last_attempt_at,customer_success_rate,previous_successful_payments,previous_failed_payments,recovery_status
+pay_p2lppgrn08y2,cust_jlkdqmvc,Meera Mehta,35075.0,INR,wallet,success,,,,1,2026-08-19 12:33:09.208795,2026-08-19 12:33:09.208795,0.5,19,2,not_applicable
+pay_frofitahfakw,cust_qf8wt1ou,Anjali Jain,42505.0,INR,upi,success,,,,1,2026-08-21 04:08:46.208795,2026-08-21 04:08:46.208795,0.88,4,1,not_applicable
+pay_drhgwzxh6ntl,cust_9uimd7b5,Rekha Nair,7336.0,INR,credit_card,success,,,,1,2026-08-05 05:33:28.208795,2026-08-05 05:33:28.208795,0.75,18,5,not_applicable
+pay_2i7ff1uw1xmu,cust_nr20tuod,Manish Mishra,769.87,INR,netbanking,success,,,,1,2026-08-15 13:55:37.208795,2026-08-15 13:55:37.208795,0.46,15,1,not_applicable
+pay_kmimx31dqyfs,cust_qa6u0vun,Akash Reddy,7491.0,INR,netbanking,success,,,,1,2026-08-11 17:21:16.209807,2026-08-11 17:21:16.209807,0.51,6,5,not_applicable
+pay_sd93a6p2o1oa,cust_bddtebae,Sachin Kapoor,1177.0,INR,upi,failed,BANK_TIMEOUT,Transaction timed out at bank end,bank_timeout,1,2026-08-15 17:43:06.209807,2026-08-15 18:04:06.209807,0.57,2,4,pending
+pay_y8ro7yw43rsk,cust_08rso6g2,Kavya Sinha,2449.0,INR,upi,success,,,,1,2026-08-24 07:14:03.209807,2026-08-24 07:14:03.209807,0.46,8,5,not_applicable
+pay_61dkga84q7kg,cust_z7kdsx4h,Sanjay Saxena,5600.0,INR,upi,failed,CARD_DECLINED,Payment method expired or invalid,payment_method_error,1,2026-08-18 04:14:52.209807,2026-08-18 04:45:52.209807,0.35,10,2,pending
+pay_db26b9q9cybd,cust_xytmds31,Arjun Dubey,597.44,INR,upi,success,,,,1,2026-08-04 18:26:26.209807,2026-08-04 18:26:26.209807,0.91,14,3,not_applicable
+pay_8apj952a71a6,cust_i7ckpfmn,Riya Shah,783.78,INR,upi,success,,,,1,2026-07-28 05:42:03.209807,2026-07-28 05:42:03.209807,0.51,3,1,not_applicable
+pay_zyrvrw0piwvm,cust_v9b9jac4,Pooja Shah,672.28,INR,debit_card,success,,,,1,2026-08-18 18:23:04.209807,2026-08-18 18:23:04.209807,0.94,5,4,not_applicable
+pay_oth1atsr7588,cust_leazjzwr,Varun Agarwal,1896.0,INR,netbanking,success,,,,1,2026-08-27 14:54:46.209807,2026-08-27 14:54:46.209807,0.96,10,5,not_applicable
+pay_90fe13vlv4va,cust_ftbtl5on,Sanjay Mishra,1763.0,INR,upi,success,,,,1,2026-07-30 23:01:13.209807,2026-07-30 23:01:13.209807,0.42,5,2,not_applicable
+pay_9zdqdgphqh9y,cust_iq5zl5hx,Rohan Malhotra,8565.0,INR,upi,failed,TECHNICAL_ERROR,Technical failure in payment pipeline,technical_error,1,2026-08-04 22:06:07.209807,2026-08-04 22:16:07.209807,0.61,20,5,pending
+pay_1tcxcykkhw8w,cust_ef0hi6w4,Mohit Kapoor,1985.0,INR,upi,success,,,,1,2026-08-19 18:45:01.209807,2026-08-19 18:45:01.209807,0.7,29,0,not_applicable
+pay_u3sp61u1dibm,cust_o1ckw35l,Manish Verma,956.73,INR,upi,success,,,,1,2026-08-20 14:05:14.209807,2026-08-20 14:05:14.209807,0.67,24,5,not_applicable
+pay_20555i6gc976,cust_8ij70gxx,Rohan Pillai,4055.0,INR,upi,success,,,,1,2026-08-23 08:29:25.209807,2026-08-23 08:29:25.209807,0.92,23,2,not_applicable
+pay_ocbjid5bnkaz,cust_fm1z3xzz,Arjun Malhotra,2065.0,INR,upi,success,,,,1,2026-08-19 07:37:06.210443,2026-08-19 07:37:06.210443,0.64,14,0,not_applicable
+pay_mnztgsdk52kb,cust_rwpb3dbd,Pankaj Bhat,30814.0,INR,credit_card,failed,CONNECTION_RESET,Connection reset during payment processing,network_error,1,2026-07-28 02:49:33.210443,2026-07-28 03:18:33.210443,0.6,21,0,pending
+pay_uxmybwcsr8sy,cust_btgyk20z,Ashish Tiwari,2305.0,INR,credit_card,failed,BANK_TIMEOUT,Payment gateway timeout - bank processing delayed,bank_timeout,1,2026-08-25 19:41:51.210443,2026-08-25 20:17:51.210443,0.64,12,5,pending
+pay_jet2c0cddn6g,cust_4txis22u,Riya Jain,49048.0,INR,upi,success,,,,1,2026-08-19 13:07:56.210443,2026-08-19 13:07:56.210443,0.31,3,0,not_applicable
+pay_fcohcfpc9kuz,cust_fyzf9u60,Nisha Sharma,9658.0,INR,upi,success,,,,1,2026-08-22 16:17:34.210443,2026-08-22 16:17:34.210443,0.89,4,2,not_applicable
+pay_y29cca9k32e4,cust_eyzcxm8v,Tarun Kapoor,1013.0,INR,credit_card,success,,,,1,2026-07-31 17:14:16.210443,2026-07-31 17:14:16.210443,0.82,25,0,not_applicable
+pay_k435w7rw4prq,cust_z0hk1g1v,Swati Pillai,1679.0,INR,wallet,failed,INSUFFICIENT_FUNDS,Account balance below required amount,insufficient_funds,2,2026-08-17 06:22:14.210443,2026-08-17 07:07:14.210443,0.51,5,5,pending
+pay_p814svqlgsjl,cust_mxbzrovt,Akash Chopra,369.8,INR,netbanking,success,,,,1,2026-08-23 12:43:18.210443,2026-08-23 12:43:18.210443,0.92,15,4,not_applicable
+pay_1ow2xbn2c7zs,cust_3dxc57zx,Simran Mishra,285.86,INR,netbanking,success,,,,1,2026-08-20 12:20:43.210443,2026-08-20 12:20:43.210443,0.6,28,4,not_applicable
+pay_645jxv8kxt7e,cust_q7h290la,Ashish Malhotra,345.71,INR,upi,success,,,,1,2026-08-24 01:55:46.210443,2026-08-24 01:55:46.210443,0.9,2,5,not_applicable
+pay_0exa8oa8vg06,cust_na33q8zc,Sanjay Rao,304.35,INR,upi,success,,,,1,2026-08-14 21:20:09.210443,2026-08-14 21:20:09.210443,0.32,26,0,not_applicable
+pay_mrt4s1sc10f3,cust_fhxtgc02,Pankaj Tiwari,4279.0,INR,upi,success,,,,1,2026-08-19 21:43:51.210443,2026-08-19 21:43:51.210443,0.44,17,0,not_applicable
+pay_qq3x4tc82uzi,cust_fhxtgc02,Pankaj Tiwari,1023.0,INR,credit_card,success,,,,1,2026-08-13 01:31:59.210443,2026-08-13 01:31:59.210443,0.44,17,0,not_applicable
+pay_a4zac4sewrjt,cust_aymkz4il,Simran Pillai,1940.0,INR,upi,success,,,,1,2026-08-15 23:06:30.210443,2026-08-15 23:06:30.210443,0.83,2,5,not_applicable
+pay_1e9ll0up7f9j,cust_mcqe6nx9,Nikhil Bhat,6310.0,INR,debit_card,success,,,,1,2026-08-26 19:44:59.210443,2026-08-26 19:44:59.210443,0.49,14,4,not_applicable
+pay_tg4r73je2pc5,cust_ef0hi6w4,Mohit Kapoor,3003.0,INR,debit_card,success,,,,1,2026-08-13 23:30:32.210443,2026-08-13 23:30:32.210443,0.7,29,0,not_applicable
+pay_wh4ugk8wf78t,cust_kj4w51ex,Geeta Kumar,4325.0,INR,upi,failed,GATEWAY_TIMEOUT,Bank server did not respond within timeout period,bank_timeout,1,2026-07-31 07:47:31.210443,2026-07-31 08:06:31.210443,0.7,18,4,pending
+pay_38gpf0efx512,cust_q890byp2,Anjali Nair,1215.0,INR,wallet,failed,GATEWAY_TIMEOUT,Payment gateway timeout - bank processing delayed,bank_timeout,1,2026-08-20 11:15:51.210443,2026-08-20 11:19:51.210443,0.53,1,5,pending
+pay_ta3s4gefyb8i,cust_iq5zl5hx,Rohan Malhotra,2034.0,INR,upi,success,,,,1,2026-07-28 19:24:11.210443,2026-07-28 19:24:11.210443,0.61,20,5,not_applicable
+pay_k7h92xzc9aq5,cust_69uc51et,Ananya Mishra,994.55,INR,credit_card,failed,GATEWAY_TIMEOUT,Bank server did not respond within timeout period,bank_timeout,1,2026-08-06 23:39:52.210443,2026-08-07 00:13:52.210443,0.48,10,1,pending
+pay_a91219grnb4g,cust_krohzvkm,Deepak Reddy,216.48,INR,debit_card,success,,,,1,2026-08-05 22:47:04.210443,2026-08-05 22:47:04.210443,0.45,4,0,not_applicable
+pay_8xlulfh9iwxb,cust_rrcptiwc,Neha Khanna,1864.0,INR,debit_card,success,,,,1,2026-08-19 10:43:49.211483,2026-08-19 10:43:49.211483,0.36,7,0,not_applicable
+pay_1wm6r9yp5oyy,cust_37sxfs2g,Sunita Kumar,976.46,INR,netbanking,success,,,,1,2026-08-03 00:41:33.211483,2026-08-03 00:41:33.211483,0.56,12,0,not_applicable
+pay_w5rnbdvkwllk,cust_8djmsx4e,Ishaan Kulkarni,1146.0,INR,wallet,success,,,,1,2026-08-20 17:18:52.211483,2026-08-20 17:18:52.211483,0.71,19,5,not_applicable
+pay_looh90wvdxps,cust_yqs9tusv,Rohan Singh,12710.0,INR,wallet,success,,,,1,2026-08-18 14:21:19.211483,2026-08-18 14:21:19.211483,0.38,21,1,not_applicable
+pay_33ix1ik7bpcu,cust_3h06rrg2,Aditya Rao,405.05,INR,credit_card,success,,,,1,2026-08-22 05:01:43.211483,2026-08-22 05:01:43.211483,0.85,12,2,not_applicable
+pay_mpgg9ytu17cr,cust_tw1d6wx7,Aditya Malhotra,4381.0,INR,upi,success,,,,1,2026-08-05 22:37:29.211483,2026-08-05 22:37:29.211483,0.66,23,2,not_applicable
+pay_q9uzijtqrtpp,cust_kkg94kzj,Tanvi Nair,1945.0,INR,upi,failed,GATEWAY_TIMEOUT,Transaction timed out at bank end,bank_timeout,2,2026-08-10 21:12:10.211483,2026-08-10 21:56:10.211483,0.54,24,4,pending
+pay_k5hkn2ppnv4x,cust_fgw0i7cw,Varun Dubey,7939.0,INR,upi,failed,GATEWAY_TIMEOUT,Transaction timed out at bank end,bank_timeout,1,2026-08-19 03:07:01.211483,2026-08-19 03:42:01.211483,0.68,14,2,pending
+pay_1s9xgraqsdgl,cust_dy0j4rmj,Pallavi Kapoor,1057.0,INR,upi,success,,,,1,2026-08-19 19:26:53.211483,2026-08-19 19:26:53.211483,0.4,1,3,not_applicable
+pay_e4q0hoa0i8kf,cust_gh6u8a1l,Rahul Mehta,616.8,INR,credit_card,success,,,,1,2026-08-19 15:03:36.211483,2026-08-19 15:03:36.211483,0.91,16,0,not_applicable
+pay_h3hmpnywuo6c,cust_lnlhr6jg,Reyansh Sharma,1494.0,INR,netbanking,success,,,,1,2026-08-11 12:49:32.211483,2026-08-11 12:49:32.211483,0.83,15,5,not_applicable
+pay_1y3nz43ngex8,cust_im0g0zh6,Anjali Malhotra,19981.0,INR,upi,failed,AUTH_FAILED,Authentication timeout - customer did not complete verification,authentication_failure,3,2026-07-31 12:45:05.211483,2026-07-31 13:42:05.211483,0.64,6,0,pending
+pay_oa4slyn3ro2v,cust_k0jjtwu7,Arjun Agarwal,404.78,INR,credit_card,success,,,,1,2026-08-18 08:29:07.211483,2026-08-18 08:29:07.211483,0.83,28,3,not_applicable
+pay_ckyzmxg80eg5,cust_oa0f0cn5,Simran Bhat,16929.0,INR,wallet,success,,,,1,2026-07-28 13:06:07.211483,2026-07-28 13:06:07.211483,0.52,26,2,not_applicable
+pay_tksxritpkt0w,cust_3at09isg,Ayaan Sinha,3754.0,INR,credit_card,success,,,,1,2026-08-19 06:19:20.211483,2026-08-19 06:19:20.211483,0.75,8,5,not_applicable
+pay_9uu3w51h5if0,cust_5l9itqy3,Sanjay Kumar,854.5,INR,credit_card,success,,,,1,2026-08-01 17:33:17.211483,2026-08-01 17:33:17.211483,0.48,12,3,not_applicable
+pay_74a09aoxg33i,cust_uatpt2fo,Divya Joshi,317.38,INR,debit_card,success,,,,1,2026-08-07 04:54:21.211483,2026-08-07 04:54:21.211483,0.51,10,5,not_applicable
+pay_01ry4ah6cg2t,cust_rmn79guv,Sachin Verma,22819.0,INR,netbanking,success,,,,1,2026-08-25 23:26:29.211483,2026-08-25 23:26:29.211483,0.65,7,1,not_applicable
+pay_mbg4jck5c3dr,cust_0r540kiq,Neha Rao,2408.0,INR,upi,success,,,,1,2026-08-22 00:31:36.211483,2026-08-22 00:31:36.211483,0.92,19,2,not_applicable
+pay_7cb24kabynbh,cust_talgcybs,Tanvi Sharma,1471.0,INR,netbanking,success,,,,1,2026-08-04 01:03:02.211483,2026-08-04 01:03:02.211483,0.79,18,1,not_applicable
+pay_4p6j7xra2b6y,cust_y0gswel6,Geeta Pillai,1724.0,INR,netbanking,success,,,,1,2026-08-10 13:44:57.211483,2026-08-10 13:44:57.211483,0.51,11,4,not_applicable
+pay_nj444hbkfy03,cust_tqssb2pt,Vihaan Agarwal,31169.0,INR,upi,success,,,,1,2026-08-03 09:48:20.211483,2026-08-03 09:48:20.211483,0.71,27,3,not_applicable
+pay_ioalkgf4gkba,cust_vhpf3h9n,Sachin Mehta,1906.0,INR,upi,success,,,,1,2026-08-06 19:45:07.211483,2026-08-06 19:45:07.211483,0.5,3,5,not_applicable
+pay_3gedh0wgnb1p,cust_hzlxcyez,Krishna Saxena,6689.0,INR,credit_card,success,,,,1,2026-08-23 09:19:58.212477,2026-08-23 09:19:58.212477,0.64,4,2,not_applicable
+pay_vplz6bi2v84k,cust_ktjp8zx9,Manish Patel,332.17,INR,credit_card,success,,,,1,2026-08-01 21:55:12.212477,2026-08-01 21:55:12.212477,0.67,6,2,not_applicable
+pay_9pohr0jxme4m,cust_li5hmpwk,Krishna Patel,7492.0,INR,wallet,success,,,,1,2026-08-25 09:12:33.212477,2026-08-25 09:12:33.212477,0.87,14,5,not_applicable
+pay_ox98ohhzjn22,cust_svno67m9,Riya Sinha,7424.0,INR,debit_card,success,,,,1,2026-08-12 04:01:23.212477,2026-08-12 04:01:23.212477,0.37,4,0,not_applicable
+pay_cwf4mp3zs243,cust_vnc53ndw,Reyansh Saxena,1576.0,INR,upi,success,,,,1,2026-07-31 12:26:10.212477,2026-07-31 12:26:10.212477,0.53,8,3,not_applicable
+pay_pwwpbrahyunn,cust_7igunn2l,Amit Rao,1709.0,INR,credit_card,success,,,,1,2026-08-05 12:46:54.212477,2026-08-05 12:46:54.212477,0.42,7,0,not_applicable
+pay_bcr5at123tte,cust_h0rf3op4,Nisha Khanna,15888.0,INR,debit_card,failed,GATEWAY_TIMEOUT,Transaction timed out at bank end,bank_timeout,3,2026-08-09 02:21:54.212477,2026-08-09 02:53:54.212477,0.51,30,5,pending
+pay_lizll9t7su99,cust_zh7pkazk,Akash Patel,474.1,INR,upi,success,,,,1,2026-08-26 02:39:14.212477,2026-08-26 02:39:14.212477,0.4,12,3,not_applicable
+pay_5vy8w8p8yew2,cust_fm1z3xzz,Arjun Malhotra,40290.0,INR,credit_card,failed,LOW_BALANCE,Transaction declined due to low balance,insufficient_funds,2,2026-08-18 17:16:33.212477,2026-08-18 17:29:33.212477,0.64,14,0,pending
+pay_kaxrr3rrgb7f,cust_flh8xa1e,Nikhil Mehta,6982.0,INR,netbanking,success,,,,1,2026-08-07 02:29:14.212477,2026-08-07 02:29:14.212477,0.6,29,4,not_applicable
+pay_dbu22dqjmk5m,cust_f78bcgwv,Deepak Kulkarni,450.78,INR,credit_card,success,,,,1,2026-07-30 07:50:19.213704,2026-07-30 07:50:19.213704,0.4,20,2,not_applicable
+pay_oqyougk5mqnk,cust_am5lt3g4,Kavya Saxena,3437.0,INR,netbanking,success,,,,1,2026-08-21 11:43:03.213704,2026-08-21 11:43:03.213704,0.64,29,2,not_applicable
+pay_8p6kcvj419yy,cust_9bhwd1iv,Ishaan Chopra,1610.0,INR,credit_card,success,,,,1,2026-08-16 07:36:15.213704,2026-08-16 07:36:15.213704,0.77,24,4,not_applicable
+pay_afqxt1a6xp1m,cust_ukgj4cc1,Vivaan Khanna,723.73,INR,upi,success,,,,1,2026-08-09 01:18:21.213704,2026-08-09 01:18:21.213704,0.41,6,5,not_applicable
+pay_s6o9ksqx584w,cust_q6aew9y3,Deepak Pillai,1160.0,INR,upi,success,,,,1,2026-08-07 13:05:54.213704,2026-08-07 13:05:54.213704,0.98,1,4,not_applicable
+pay_xvjsuix3t2hn,cust_krc1uqoe,Krishna Jain,3964.0,INR,debit_card,success,,,,1,2026-08-02 09:16:16.213704,2026-08-02 09:16:16.213704,0.62,24,1,not_applicable
+pay_kvje1o1v6svi,cust_ihn7xtg4,Ayaan Chopra,801.89,INR,upi,success,,,,1,2026-08-17 11:01:18.213704,2026-08-17 11:01:18.213704,0.96,3,0,not_applicable
+pay_xhjfkyzu1vyz,cust_99uchba4,Aarav Patel,6169.0,INR,upi,success,,,,1,2026-08-22 23:52:55.213704,2026-08-22 23:52:55.213704,0.91,27,1,not_applicable
+pay_eyohr0p4bb4o,cust_6fpnxlzv,Sai Singh,319.92,INR,credit_card,success,,,,1,2026-08-16 07:56:22.213704,2026-08-16 07:56:22.213704,0.65,12,0,not_applicable
+pay_k0tuvkvmgz4q,cust_d1hprwgm,Ananya Agarwal,1306.0,INR,wallet,success,,,,1,2026-08-02 02:25:10.213704,2026-08-02 02:25:10.213704,0.69,25,2,not_applicable
+pay_6x3rnm0swtek,cust_fdkisf8r,Varun Kumar,5123.0,INR,upi,success,,,,1,2026-08-04 22:41:33.213704,2026-08-04 22:41:33.213704,0.67,2,4,not_applicable
+pay_ud80bqikwewm,cust_l4pffc5e,Sachin Kapoor,4994.0,INR,upi,success,,,,1,2026-08-24 18:15:04.213704,2026-08-24 18:15:04.213704,0.59,17,3,not_applicable
+pay_fyohnep8pqwm,cust_fq842kjk,Kavya Gupta,1446.0,INR,upi,success,,,,1,2026-08-25 18:37:33.214704,2026-08-25 18:37:33.214704,0.51,29,3,not_applicable
+pay_xyeemzaznyw1,cust_btgyk20z,Ashish Tiwari,206.14,INR,upi,success,,,,1,2026-08-02 06:23:27.214704,2026-08-02 06:23:27.214704,0.64,12,5,not_applicable
+pay_eu3cbo0otite,cust_ncyts4sb,Reyansh Desai,1504.0,INR,upi,success,,,,1,2026-08-15 04:15:45.214704,2026-08-15 04:15:45.214704,0.58,6,1,not_applicable
+pay_hnzlp7plufhi,cust_mwvyt35s,Aarav Jain,4074.0,INR,upi,success,,,,1,2026-08-08 13:01:40.214704,2026-08-08 13:01:40.214704,0.57,12,2,not_applicable
+pay_enennfr9gyfk,cust_4asm9ffe,Ishaan Rao,860.08,INR,upi,success,,,,1,2026-07-29 19:05:51.214704,2026-07-29 19:05:51.214704,0.72,10,5,not_applicable
+pay_eguo5ceuynts,cust_35jvclrn,Varun Iyer,1240.0,INR,upi,success,,,,1,2026-08-11 11:54:34.214704,2026-08-11 11:54:34.214704,0.8,9,2,not_applicable
+pay_glm8smmk1pei,cust_y0gswel6,Geeta Pillai,2602.0,INR,wallet,success,,,,1,2026-08-15 08:57:26.214704,2026-08-15 08:57:26.214704,0.51,11,4,not_applicable
+pay_jdlw8st1fbde,cust_grwtbn0z,Rohan Reddy,3295.0,INR,upi,success,,,,1,2026-08-26 07:48:38.214704,2026-08-26 07:48:38.214704,0.95,2,2,not_applicable
+pay_c2voze1ffo72,cust_p82a551g,Anjali Kulkarni,521.45,INR,debit_card,success,,,,1,2026-08-06 07:20:53.214704,2026-08-06 07:20:53.214704,0.63,18,5,not_applicable
+pay_26fm3af1n780,cust_jq1ea5pg,Aarav Patel,5111.0,INR,upi,success,,,,1,2026-08-21 05:50:42.214704,2026-08-21 05:50:42.214704,0.84,19,5,not_applicable
+pay_9huow5lswkix,cust_ncyts4sb,Reyansh Desai,27632.0,INR,credit_card,failed,INVALID_VPA,Invalid UPI VPA - payment could not be routed,payment_method_error,1,2026-08-26 23:42:21.214704,2026-08-27 00:09:21.214704,0.58,6,1,pending
+pay_mkij3sy7z0fl,cust_na33q8zc,Sanjay Rao,4919.0,INR,debit_card,success,,,,1,2026-08-07 03:50:28.214704,2026-08-07 03:50:28.214704,0.32,26,0,not_applicable
+pay_13srys27hcfy,cust_aymkz4il,Simran Pillai,1355.0,INR,upi,success,,,,1,2026-07-28 10:38:13.214704,2026-07-28 10:38:13.214704,0.83,2,5,not_applicable
+pay_guc90ff3h6de,cust_4txis22u,Riya Jain,237.71,INR,debit_card,success,,,,1,2026-08-14 10:02:46.214704,2026-08-14 10:02:46.214704,0.31,3,0,not_applicable
+pay_m3l5mbej24u1,cust_z0hk1g1v,Swati Pillai,678.56,INR,credit_card,success,,,,1,2026-08-12 14:34:05.214704,2026-08-12 14:34:05.214704,0.51,5,5,not_applicable
+pay_daw1ucjkb7rc,cust_baa0ehmg,Ayaan Chopra,40037.0,INR,credit_card,success,,,,1,2026-08-21 14:57:37.214704,2026-08-21 14:57:37.214704,0.93,15,5,not_applicable
+pay_2blcuamts7wx,cust_na33q8zc,Sanjay Rao,1715.0,INR,wallet,failed,GATEWAY_TIMEOUT,Bank server did not respond within timeout period,bank_timeout,1,2026-08-25 04:17:41.214704,2026-08-25 04:47:41.214704,0.32,26,0,pending
+pay_3283ume9tdgn,cust_96v1y2yi,Ishaan Mishra,997.35,INR,upi,success,,,,1,2026-07-31 13:57:47.214704,2026-07-31 13:57:47.214704,0.41,11,4,not_applicable
+pay_p85tie9rhhtq,cust_x2zs3wye,Amit Singh,650.54,INR,credit_card,success,,,,1,2026-08-21 20:35:51.214704,2026-08-21 20:35:51.214704,0.88,10,2,not_applicable
+pay_c203r5ltfsaq,cust_7n60pxa7,Mohit Verma,311.18,INR,upi,success,,,,1,2026-08-05 00:49:40.214704,2026-08-05 00:49:40.214704,0.56,27,2,not_applicable
+pay_a9nb1ribk52d,cust_6kv8lzgh,Rekha Bhat,2052.0,INR,wallet,success,,,,1,2026-08-07 10:19:21.214704,2026-08-07 10:19:21.214704,0.94,16,5,not_applicable
+pay_1tdizlemq3y1,cust_9bhwd1iv,Ishaan Chopra,124.64,INR,netbanking,success,,,,1,2026-08-19 06:38:05.214704,2026-08-19 06:38:05.214704,0.77,24,4,not_applicable
+pay_zd0w0zhtko37,cust_m76c4gr8,Karan Desai,4874.0,INR,debit_card,success,,,,1,2026-08-27 17:29:11.214704,2026-08-27 17:29:11.214704,0.31,13,0,not_applicable
+pay_fu0gobji0tyh,cust_3kfvssk6,Gaurav Iyer,1494.0,INR,upi,success,,,,1,2026-08-05 18:07:21.214704,2026-08-05 18:07:21.214704,0.39,9,3,not_applicable
+pay_1psh7rmwb86z,cust_nqdvzver,Swati Dubey,33004.0,INR,wallet,success,,,,1,2026-08-21 13:58:25.214704,2026-08-21 13:58:25.214704,0.76,7,3,not_applicable
+pay_46kbe0il2gmk,cust_mm14dq6e,Vihaan Chopra,3191.0,INR,wallet,success,,,,1,2026-08-01 03:58:05.214704,2026-08-01 03:58:05.214704,0.65,7,2,not_applicable
+pay_zk0q86nhpoip,cust_svno67m9,Riya Sinha,753.69,INR,upi,success,,,,1,2026-08-25 06:13:31.214704,2026-08-25 06:13:31.214704,0.37,4,0,not_applicable
+pay_arnwx14q59p8,cust_nqdvzver,Swati Dubey,3453.0,INR,credit_card,success,,,,1,2026-08-05 17:10:33.214704,2026-08-05 17:10:33.214704,0.76,7,3,not_applicable
+pay_traf8eot4z3p,cust_tqssb2pt,Vihaan Agarwal,4601.0,INR,credit_card,success,,,,1,2026-07-27 23:51:43.214704,2026-07-27 23:51:43.214704,0.71,27,3,not_applicable
+pay_yqgo1bvfe90p,cust_g8z6t4wt,Meera Mishra,343.98,INR,upi,success,,,,1,2026-08-02 09:35:09.214704,2026-08-02 09:35:09.214704,0.48,17,3,not_applicable
+pay_4ewiaq9uibpf,cust_8ij70gxx,Rohan Pillai,1688.0,INR,credit_card,failed,GATEWAY_TIMEOUT,Payment gateway timeout - bank processing delayed,bank_timeout,3,2026-08-04 16:51:17.214704,2026-08-04 17:10:17.214704,0.92,23,2,pending
+pay_pu5ix3xiwr88,cust_2z31cic0,Sunita Sharma,11752.0,INR,upi,success,,,,1,2026-08-19 20:19:30.214704,2026-08-19 20:19:30.214704,0.67,9,5,not_applicable
+pay_9sei0nouzcez,cust_mm14dq6e,Vihaan Chopra,4060.0,INR,netbanking,failed,GATEWAY_TIMEOUT,Payment gateway timeout - bank processing delayed,bank_timeout,1,2026-08-26 16:23:53.214704,2026-08-26 16:49:53.214704,0.65,7,2,pending
+pay_hpbzyq1g9fq4,cust_d1hprwgm,Ananya Agarwal,409.45,INR,upi,failed,CARD_EXPIRED,Card declined by issuing bank,payment_method_error,2,2026-08-15 19:48:17.214704,2026-08-15 20:06:17.214704,0.69,25,2,pending
+pay_ngal368gx9ky,cust_xytmds31,Arjun Dubey,1847.0,INR,upi,success,,,,1,2026-08-15 03:35:56.216240,2026-08-15 03:35:56.216240,0.91,14,3,not_applicable
+pay_hrn970k4xuqe,cust_nqdvzver,Swati Dubey,183.58,INR,debit_card,success,,,,1,2026-08-12 10:28:10.216240,2026-08-12 10:28:10.216240,0.76,7,3,not_applicable
+pay_9mjd1bgihxac,cust_vnc53ndw,Reyansh Saxena,8768.0,INR,debit_card,success,,,,1,2026-07-31 03:43:19.216240,2026-07-31 03:43:19.216240,0.53,8,3,not_applicable
+pay_etgc08ht8x1j,cust_v9b9jac4,Pooja Shah,7808.0,INR,credit_card,failed,AUTH_FAILED,Authentication timeout - customer did not complete verification,authentication_failure,2,2026-08-23 00:51:43.216240,2026-08-23 01:26:43.216240,0.94,5,4,pending
+pay_3mtsthbmxbqv,cust_li5hmpwk,Krishna Patel,950.74,INR,credit_card,success,,,,1,2026-07-30 19:19:30.216240,2026-07-30 19:19:30.216240,0.87,14,5,not_applicable
+pay_d35b07k62qmj,cust_y7vmnk0s,Rohan Singh,6296.0,INR,upi,success,,,,1,2026-08-17 21:14:57.216240,2026-08-17 21:14:57.216240,0.96,4,0,not_applicable
+pay_g6a2vswvf29x,cust_i7ckpfmn,Riya Shah,8675.0,INR,credit_card,success,,,,1,2026-08-13 15:23:56.216240,2026-08-13 15:23:56.216240,0.51,3,1,not_applicable
+pay_cwjz3ucs9nr8,cust_a8gxu016,Divya Jain,3502.0,INR,credit_card,success,,,,1,2026-08-25 09:43:14.216240,2026-08-25 09:43:14.216240,0.57,11,4,not_applicable
+pay_sp8okwk5n7cb,cust_3kqggemv,Nikhil Kapoor,4010.0,INR,debit_card,success,,,,1,2026-08-09 00:53:57.216240,2026-08-09 00:53:57.216240,0.83,29,1,not_applicable
+pay_85wooodt3272,cust_v9b9jac4,Pooja Shah,1084.0,INR,wallet,success,,,,1,2026-08-20 00:46:42.216240,2026-08-20 00:46:42.216240,0.94,5,4,not_applicable
+pay_szlx1s2w3u29,cust_lnlhr6jg,Reyansh Sharma,1285.0,INR,debit_card,success,,,,1,2026-08-04 19:30:23.216240,2026-08-04 19:30:23.216240,0.83,15,5,not_applicable
+pay_o63k88p8fr5u,cust_aod62pwb,Ashish Reddy,796.42,INR,netbanking,failed,SERVER_ERROR,System error - payment could not be processed,technical_error,1,2026-07-28 20:55:01.216240,2026-07-28 21:45:01.216240,0.34,23,4,pending
+pay_chr7hayuewjn,cust_pozspmw4,Harsh Khanna,2501.0,INR,debit_card,success,,,,1,2026-08-19 18:21:30.216240,2026-08-19 18:21:30.216240,0.78,6,4,not_applicable
+pay_zji03nmiesds,cust_grwtbn0z,Rohan Reddy,5438.0,INR,upi,success,,,,1,2026-08-01 20:34:46.216240,2026-08-01 20:34:46.216240,0.95,2,2,not_applicable
+pay_6eucf0fcl1l9,cust_7igunn2l,Amit Rao,2855.0,INR,credit_card,success,,,,1,2026-08-05 03:57:21.216240,2026-08-05 03:57:21.216240,0.42,7,0,not_applicable
+pay_c95f6c1wq609,cust_i3lfcow4,Krishna Reddy,945.74,INR,upi,success,,,,1,2026-08-12 09:22:38.216240,2026-08-12 09:22:38.216240,0.59,1,2,not_applicable
+pay_3m7tdzjk7zwj,cust_ncyts4sb,Reyansh Desai,4985.0,INR,upi,success,,,,1,2026-08-27 00:38:39.216240,2026-08-27 00:38:39.216240,0.58,6,1,not_applicable
+pay_xmo7xsphgxdt,cust_6j48y2sa,Pallavi Pandey,6205.0,INR,upi,success,,,,1,2026-08-25 05:47:50.216240,2026-08-25 05:47:50.216240,0.43,15,0,not_applicable
+pay_wby8lz3qwsxm,cust_b7w16o9r,Priya Reddy,1543.0,INR,upi,failed,TECHNICAL_ERROR,Technical failure in payment pipeline,technical_error,1,2026-08-19 03:48:00.216240,2026-08-19 04:44:00.216240,0.49,7,2,pending
+pay_cw4qoabljquf,cust_bvi1g3gn,Sunita Malhotra,3650.0,INR,upi,failed,NETWORK_ERROR,Intermittent network failure,network_error,2,2026-08-01 09:17:13.216240,2026-08-01 10:13:13.216240,0.69,20,4,pending
+pay_dqhu7y3v94r7,cust_xytmds31,Arjun Dubey,3451.0,INR,netbanking,success,,,,1,2026-08-02 04:40:47.216240,2026-08-02 04:40:47.216240,0.91,14,3,not_applicable
+pay_vd05y1frz1rv,cust_h0tipgfu,Vihaan Desai,4611.0,INR,upi,success,,,,1,2026-07-29 20:38:54.216240,2026-07-29 20:38:54.216240,0.73,24,2,not_applicable
+pay_g7vawup39zdc,cust_agw56img,Harsh Bansal,177.92,INR,upi,success,,,,1,2026-08-01 23:21:56.216240,2026-08-01 23:21:56.216240,0.94,15,1,not_applicable
+pay_3b7qgfy6h49v,cust_ihn7xtg4,Ayaan Chopra,497.54,INR,credit_card,success,,,,1,2026-08-18 02:36:26.216240,2026-08-18 02:36:26.216240,0.96,3,0,not_applicable
+pay_inf5uslr5zh1,cust_7igunn2l,Amit Rao,1595.0,INR,upi,success,,,,1,2026-08-22 05:25:24.216240,2026-08-22 05:25:24.216240,0.42,7,0,not_applicable
+pay_i8520sqg92x7,cust_krohzvkm,Deepak Reddy,21092.0,INR,credit_card,success,,,,1,2026-07-29 10:18:16.217276,2026-07-29 10:18:16.217276,0.45,4,0,not_applicable
+pay_gzdkja2kjlhr,cust_ifr8fa1w,Aditya Reddy,4532.0,INR,debit_card,success,,,,1,2026-08-05 18:55:58.217276,2026-08-05 18:55:58.217276,0.95,28,1,not_applicable
+pay_iqao4b18s943,cust_z5qp15g2,Tanvi Mishra,171.25,INR,upi,failed,CARD_DECLINED,Card declined by issuing bank,payment_method_error,3,2026-08-23 17:21:52.217276,2026-08-23 18:15:52.217276,0.93,22,0,pending
+pay_lmobo7tmeege,cust_9uimd7b5,Rekha Nair,2612.0,INR,debit_card,success,,,,1,2026-08-17 19:01:48.217276,2026-08-17 19:01:48.217276,0.75,18,5,not_applicable
+pay_k4n60atrexqe,cust_gfv2xfg2,Varun Shah,1420.0,INR,credit_card,success,,,,1,2026-08-10 05:48:47.217276,2026-08-10 05:48:47.217276,0.9,25,5,not_applicable
+pay_yc45djk3aytb,cust_a8gxu016,Divya Jain,483.04,INR,upi,failed,INTERNAL_ERROR,System error - payment could not be processed,technical_error,1,2026-08-06 04:50:40.217276,2026-08-06 05:48:40.217276,0.57,11,4,pending
+pay_7r69zwdui1sp,cust_tw1d6wx7,Aditya Malhotra,5644.0,INR,debit_card,success,,,,1,2026-08-02 18:45:18.217276,2026-08-02 18:45:18.217276,0.66,23,2,not_applicable
+pay_r3hojw30c7cq,cust_8i9xarkh,Pankaj Kulkarni,592.63,INR,credit_card,success,,,,1,2026-08-19 18:09:46.217276,2026-08-19 18:09:46.217276,0.78,4,3,not_applicable
+pay_fsfgnba5p1fd,cust_fm1z3xzz,Arjun Malhotra,658.0,INR,upi,success,,,,1,2026-08-23 02:16:45.217276,2026-08-23 02:16:45.217276,0.64,14,0,not_applicable
+pay_kjefbvd44uud,cust_p97knd1b,Ayaan Tiwari,7229.0,INR,netbanking,success,,,,1,2026-08-05 09:45:47.217276,2026-08-05 09:45:47.217276,0.79,8,0,not_applicable
+pay_lgoqozf1kjdk,cust_qa6u0vun,Akash Reddy,9454.0,INR,wallet,failed,GATEWAY_TIMEOUT,Transaction timed out at bank end,bank_timeout,3,2026-08-01 12:08:52.217276,2026-08-01 12:17:52.217276,0.51,6,5,pending
+pay_vx19o3hl8gff,cust_c05ojkg0,Karan Mishra,4883.0,INR,upi,success,,,,1,2026-08-08 21:58:22.217276,2026-08-08 21:58:22.217276,0.64,6,0,not_applicable
+pay_fe5t813vd5o0,cust_hj941jnk,Tarun Chopra,265.52,INR,debit_card,success,,,,1,2026-08-25 08:46:12.217276,2026-08-25 08:46:12.217276,0.89,10,4,not_applicable
+pay_6vk8j1j2eihe,cust_tw1d6wx7,Aditya Malhotra,4278.0,INR,upi,success,,,,1,2026-08-03 02:38:35.217276,2026-08-03 02:38:35.217276,0.66,23,2,not_applicable
+pay_nhgoyuth96cr,cust_lat0e7or,Pallavi Chopra,180.73,INR,netbanking,success,,,,1,2026-07-28 13:35:57.217276,2026-07-28 13:35:57.217276,0.55,4,0,not_applicable
+pay_adegoxjkxk1l,cust_6j48y2sa,Pallavi Pandey,180.09,INR,debit_card,success,,,,1,2026-08-06 23:12:42.217276,2026-08-06 23:12:42.217276,0.43,15,0,not_applicable
+pay_d4y3rslwgnax,cust_5l9itqy3,Sanjay Kumar,1122.0,INR,upi,success,,,,1,2026-08-02 14:57:26.217276,2026-08-02 14:57:26.217276,0.48,12,3,not_applicable
+pay_sechicmzgpze,cust_g71hvj6o,Swati Verma,1632.0,INR,upi,success,,,,1,2026-07-30 03:49:23.217276,2026-07-30 03:49:23.217276,0.55,30,4,not_applicable
+pay_4ufrzzf3q9r1,cust_blskxkan,Neha Saxena,278.91,INR,upi,failed,BANK_TIMEOUT,Bank server did not respond within timeout period,bank_timeout,1,2026-08-09 11:38:45.217276,2026-08-09 12:07:45.217276,0.6,19,5,pending
+pay_3nn5p6rkhcio,cust_kj4w51ex,Geeta Kumar,219.14,INR,credit_card,success,,,,1,2026-08-25 03:36:58.217276,2026-08-25 03:36:58.217276,0.7,18,4,not_applicable
+pay_8at2e9mn12ig,cust_zh7pkazk,Akash Patel,2198.0,INR,debit_card,success,,,,1,2026-08-24 05:47:36.217276,2026-08-24 05:47:36.217276,0.4,12,3,not_applicable
+pay_uaqx5b5sxbfc,cust_q890byp2,Anjali Nair,379.44,INR,debit_card,failed,3DS_FAILED,Authentication timeout - customer did not complete verification,authentication_failure,2,2026-08-07 15:46:05.217276,2026-08-07 16:43:05.217276,0.53,1,5,pending
+pay_hh0ilrcgruab,cust_k2zu80s9,Aarav Chopra,375.99,INR,credit_card,success,,,,1,2026-08-22 19:51:21.217276,2026-08-22 19:51:21.217276,0.59,11,1,not_applicable
+pay_s2pah4howg3u,cust_eyzcxm8v,Tarun Kapoor,119.22,INR,upi,success,,,,1,2026-08-04 23:00:39.217276,2026-08-04 23:00:39.217276,0.82,25,0,not_applicable
+pay_q3rnjjfyyd6k,cust_13uepjn8,Sachin Mehta,875.45,INR,credit_card,success,,,,1,2026-07-29 22:39:13.217276,2026-07-29 22:39:13.217276,0.39,29,4,not_applicable
+pay_z0fmy7af5ifd,cust_358ji5v1,Pankaj Verma,5311.0,INR,wallet,success,,,,1,2026-08-24 04:06:08.217276,2026-08-24 04:06:08.217276,0.74,16,3,not_applicable
+pay_p3qzcrctit3e,cust_1g1edowa,Riya Shah,531.34,INR,credit_card,failed,GATEWAY_TIMEOUT,Bank server did not respond within timeout period,bank_timeout,1,2026-08-22 03:05:42.217276,2026-08-22 04:01:42.217276,0.4,26,2,pending
+pay_w0jjexhnxgeg,cust_99uchba4,Aarav Patel,647.34,INR,upi,success,,,,1,2026-08-08 04:32:00.217276,2026-08-08 04:32:00.217276,0.91,27,1,not_applicable
+pay_hb3klmlslmhj,cust_7w2inzkn,Reyansh Dubey,463.26,INR,upi,failed,GATEWAY_TIMEOUT,Transaction timed out at bank end,bank_timeout,1,2026-08-07 11:59:13.217276,2026-08-07 12:10:13.217276,0.69,30,3,pending
+pay_ofsj30j72tao,cust_dpmge9cy,Vikram Kapoor,4541.0,INR,debit_card,success,,,,1,2026-08-24 10:50:21.217276,2026-08-24 10:50:21.217276,0.38,30,4,not_applicable
+pay_v25kirwvmtpj,cust_897nncq2,Divya Mishra,11474.0,INR,netbanking,failed,GATEWAY_TIMEOUT,Bank server did not respond within timeout period,bank_timeout,1,2026-07-28 20:31:34.217276,2026-07-28 20:34:34.217276,0.95,23,5,pending
+pay_aamuaggr63cm,cust_bk24v24z,Arjun Agarwal,124.72,INR,netbanking,success,,,,1,2026-08-27 17:06:03.217276,2026-08-27 17:06:03.217276,0.6,12,0,not_applicable
+pay_bq8iwpd4lqtb,cust_bran6pjm,Nikhil Agarwal,6931.0,INR,debit_card,success,,,,1,2026-07-31 15:02:44.217276,2026-07-31 15:02:44.217276,0.71,29,4,not_applicable
+pay_188l93xsldeg,cust_17n50nhy,Pooja Kulkarni,1815.0,INR,debit_card,success,,,,1,2026-08-07 07:05:16.217276,2026-08-07 07:05:16.217276,0.74,7,2,not_applicable
+pay_njmuu42o3cbg,cust_fy5xldln,Ayaan Jain,8197.0,INR,netbanking,failed,TECHNICAL_ERROR,Technical failure in payment pipeline,technical_error,2,2026-08-13 01:01:05.217276,2026-08-13 01:55:05.217276,0.71,17,5,pending
+pay_y7u3k0luah3z,cust_hz1v6dg5,Swati Kulkarni,1727.0,INR,upi,failed,TECHNICAL_ERROR,Technical failure in payment pipeline,technical_error,2,2026-08-25 00:01:06.218785,2026-08-25 01:01:06.218785,0.51,2,0,pending
+pay_ynj18phxafmb,cust_nkc8t075,Rahul Singh,1405.0,INR,debit_card,success,,,,1,2026-08-05 11:46:27.218785,2026-08-05 11:46:27.218785,0.49,1,3,not_applicable
+pay_nmc6k59namz3,cust_n7gk2hqt,Rekha Khanna,20153.0,INR,netbanking,success,,,,1,2026-08-03 08:59:25.218785,2026-08-03 08:59:25.218785,0.8,0,0,not_applicable
+pay_786g3lu7frtg,cust_pfc79817,Ashish Mishra,312.39,INR,netbanking,failed,CONNECTION_RESET,Connection reset during payment processing,network_error,1,2026-08-13 12:59:10.220084,2026-08-13 13:28:10.220084,0.46,18,0,pending
+pay_fxeq9la6y5g7,cust_xez25zko,Deepak Reddy,1730.0,INR,wallet,success,,,,1,2026-08-24 13:39:44.220084,2026-08-24 13:39:44.220084,0.31,17,1,not_applicable
+pay_me9835z0w5ov,cust_b33l2unt,Swati Dubey,2849.0,INR,netbanking,failed,LOW_BALANCE,Transaction declined due to low balance,insufficient_funds,3,2026-08-08 10:56:39.220084,2026-08-08 11:41:39.220084,0.9,7,2,pending
+pay_kjivhc96jv0y,cust_87g4kak8,Vikram Bhat,1261.0,INR,upi,success,,,,1,2026-07-29 18:27:12.220084,2026-07-29 18:27:12.220084,0.8,27,2,not_applicable
+pay_205jeo8pzfqp,cust_m1cihas0,Suresh Khanna,4798.0,INR,upi,success,,,,1,2026-08-03 16:08:45.220084,2026-08-03 16:08:45.220084,0.82,26,1,not_applicable
+pay_d9lmsb278ubg,cust_njeguxwm,Arjun Kulkarni,4046.0,INR,upi,failed,INSUFFICIENT_FUNDS,Insufficient funds in customer account,insufficient_funds,1,2026-08-19 19:40:12.220084,2026-08-19 19:58:12.220084,0.46,9,5,pending
+pay_delglv7yr19t,cust_bk24v24z,Arjun Agarwal,5852.0,INR,credit_card,success,,,,1,2026-08-07 03:56:26.220084,2026-08-07 03:56:26.220084,0.6,12,0,not_applicable
+pay_n3qpctb061o1,cust_m5by68x8,Vihaan Rao,5998.0,INR,debit_card,success,,,,1,2026-07-31 09:05:48.221098,2026-07-31 09:05:48.221098,0.71,5,4,not_applicable
+pay_gz7y1jim8kwi,cust_iq5zl5hx,Rohan Malhotra,5182.0,INR,credit_card,success,,,,1,2026-08-18 09:22:06.221098,2026-08-18 09:22:06.221098,0.61,20,5,not_applicable
+pay_32dt11310qt4,cust_grwtbn0z,Rohan Reddy,174.25,INR,upi,failed,GATEWAY_TIMEOUT,Bank server did not respond within timeout period,bank_timeout,2,2026-08-13 20:23:00.221098,2026-08-13 20:50:00.221098,0.95,2,2,pending
+pay_ssiyxxjzdmng,cust_mdy9yddu,Amit Patel,8448.0,INR,upi,success,,,,1,2026-08-25 09:34:40.221098,2026-08-25 09:34:40.221098,0.61,18,0,not_applicable
+pay_pl0nv7rf1vnn,cust_pfc79817,Ashish Mishra,9760.0,INR,netbanking,failed,INSUFFICIENT_FUNDS,Account balance below required amount,insufficient_funds,1,2026-08-26 04:03:10.221098,2026-08-26 04:43:10.221098,0.46,18,0,pending
+pay_p31tpzva2qmx,cust_oud8cegw,Sanjay Chopra,9543.0,INR,wallet,success,,,,1,2026-07-30 23:50:59.221098,2026-07-30 23:50:59.221098,0.45,26,0,not_applicable
+pay_udlxlgvte14q,cust_13uepjn8,Sachin Mehta,1082.0,INR,debit_card,success,,,,1,2026-08-06 00:42:11.221098,2026-08-06 00:42:11.221098,0.39,29,4,not_applicable
+pay_4xqwrax86w94,cust_35jvclrn,Varun Iyer,290.24,INR,credit_card,failed,BANK_TIMEOUT,Transaction timed out at bank end,bank_timeout,1,2026-08-26 18:56:28.221098,2026-08-26 19:46:28.221098,0.8,9,2,pending
+pay_32rgyghybbfl,cust_bwccxhsj,Pankaj Agarwal,6230.0,INR,upi,success,,,,1,2026-07-29 04:19:56.221098,2026-07-29 04:19:56.221098,0.94,17,1,not_applicable
+pay_liqhbs1hvnzu,cust_agw56img,Harsh Bansal,244.74,INR,debit_card,failed,BANK_TIMEOUT,Transaction timed out at bank end,bank_timeout,1,2026-07-29 09:30:02.221098,2026-07-29 10:00:02.221098,0.94,15,1,pending
+pay_tjwc56gtrtbu,cust_qf8wt1ou,Anjali Jain,3243.0,INR,debit_card,failed,INVALID_VPA,Card declined by issuing bank,payment_method_error,1,2026-08-05 19:09:24.221098,2026-08-05 20:06:24.221098,0.88,4,1,pending
+pay_2n7hz48y52im,cust_gh6u8a1l,Rahul Mehta,1660.0,INR,upi,success,,,,1,2026-08-11 09:29:32.221098,2026-08-11 09:29:32.221098,0.91,16,0,not_applicable
+pay_gtg3dey28r6b,cust_35ztscgj,Ishaan Dubey,2193.0,INR,upi,failed,BANK_TIMEOUT,Bank server did not respond within timeout period,bank_timeout,2,2026-07-31 06:43:18.221098,2026-07-31 07:01:18.221098,0.7,29,5,pending
+pay_5wli5yxyi4j5,cust_ftbtl5on,Sanjay Mishra,3965.0,INR,upi,success,,,,1,2026-08-19 19:03:21.221098,2026-08-19 19:03:21.221098,0.42,5,2,not_applicable
+pay_zw8gufh7v6dj,cust_oud8cegw,Sanjay Chopra,6482.0,INR,credit_card,failed,OTP_EXPIRED,Customer authentication failed - OTP expired,authentication_failure,3,2026-08-12 15:55:25.221098,2026-08-12 15:56:25.221098,0.45,26,0,pending
+pay_htrvvr5q5dek,cust_im0g0zh6,Anjali Malhotra,4683.0,INR,upi,success,,,,1,2026-08-26 03:19:56.221098,2026-08-26 03:19:56.221098,0.64,6,0,not_applicable
+pay_2g9e9ze6oubx,cust_60iwj02y,Rajesh Malhotra,4070.0,INR,upi,success,,,,1,2026-08-03 00:13:26.221098,2026-08-03 00:13:26.221098,0.33,29,1,not_applicable
+pay_f6cmbge9zhsc,cust_ir7dr57z,Pooja Reddy,5104.0,INR,wallet,success,,,,1,2026-08-16 11:49:05.221098,2026-08-16 11:49:05.221098,0.84,13,3,not_applicable
+pay_7xumt057vzxb,cust_ru38ntah,Sachin Bansal,38035.0,INR,netbanking,success,,,,1,2026-08-10 02:40:34.221098,2026-08-10 02:40:34.221098,0.51,25,1,not_applicable
+pay_z8t6hhhrhzc9,cust_ufzg1da8,Ashish Jain,1976.0,INR,upi,success,,,,1,2026-08-01 07:18:41.221098,2026-08-01 07:18:41.221098,0.64,27,3,not_applicable
+pay_lk167vzbqwvt,cust_ir7dr57z,Pooja Reddy,333.88,INR,wallet,success,,,,1,2026-08-27 11:06:02.221098,2026-08-27 11:06:02.221098,0.84,13,3,not_applicable
+pay_k26itetd86e0,cust_zipz47su,Harsh Singh,9910.0,INR,wallet,failed,CARD_DECLINED,Payment method expired or invalid,payment_method_error,1,2026-08-19 16:45:37.221098,2026-08-19 17:34:37.221098,0.75,21,3,pending
+pay_nfadpkixxhvs,cust_wahmh1c5,Nikhil Mishra,1588.0,INR,netbanking,success,,,,1,2026-08-08 13:45:55.221098,2026-08-08 13:45:55.221098,0.54,23,0,not_applicable
+pay_pnoootf6wvr5,cust_358ji5v1,Pankaj Verma,47542.0,INR,netbanking,failed,BANK_TIMEOUT,Transaction timed out at bank end,bank_timeout,1,2026-08-12 21:45:53.221098,2026-08-12 22:41:53.221098,0.74,16,3,pending
+pay_bf7smiqrjt03,cust_aod62pwb,Ashish Reddy,420.21,INR,upi,failed,CARD_DECLINED,Card declined by issuing bank,payment_method_error,1,2026-08-22 04:09:18.221098,2026-08-22 04:41:18.221098,0.34,23,4,pending
+pay_ok61mex34mut,cust_fgw0i7cw,Varun Dubey,217.53,INR,netbanking,success,,,,1,2026-08-25 06:16:27.221098,2026-08-25 06:16:27.221098,0.68,14,2,not_applicable
+pay_v9nanglninix,cust_k3ufgqkw,Vikram Reddy,8844.0,INR,credit_card,failed,INTERNAL_ERROR,System error - payment could not be processed,technical_error,2,2026-07-30 11:49:24.221098,2026-07-30 12:07:24.221098,0.74,24,1,pending
+pay_2l9gkxfyaaei,cust_ou8egt3t,Nisha Sinha,295.08,INR,upi,success,,,,1,2026-08-17 02:50:00.221098,2026-08-17 02:50:00.221098,0.36,25,2,not_applicable
+pay_eekhgwyuj4rl,cust_fhxtgc02,Pankaj Tiwari,7753.0,INR,upi,success,,,,1,2026-07-29 03:31:07.221098,2026-07-29 03:31:07.221098,0.44,17,0,not_applicable
+pay_ph75anxceg7r,cust_m5by68x8,Vihaan Rao,442.25,INR,debit_card,success,,,,1,2026-08-17 13:15:04.221098,2026-08-17 13:15:04.221098,0.71,5,4,not_applicable
+pay_qlj7gxszkoq8,cust_z5qp15g2,Tanvi Mishra,470.05,INR,upi,success,,,,1,2026-08-19 11:06:35.221098,2026-08-19 11:06:35.221098,0.93,22,0,not_applicable
+pay_84dyjeledb2q,cust_lat0e7or,Pallavi Chopra,5607.0,INR,debit_card,success,,,,1,2026-08-25 19:30:29.221098,2026-08-25 19:30:29.221098,0.55,4,0,not_applicable
+pay_wy7nbttwxtby,cust_j0uf169l,Sai Verma,46676.0,INR,upi,success,,,,1,2026-08-06 07:46:08.222604,2026-08-06 07:46:08.222604,0.47,3,4,not_applicable
+pay_597v14q3hr5z,cust_850sih5h,Aditya Desai,2359.0,INR,credit_card,success,,,,1,2026-08-11 02:58:03.222604,2026-08-11 02:58:03.222604,0.94,9,3,not_applicable
+pay_8ai1tqocx5f3,cust_zrxzzub0,Rohan Desai,6506.0,INR,upi,failed,CARD_EXPIRED,Payment method expired or invalid,payment_method_error,2,2026-07-31 13:06:22.222604,2026-07-31 13:36:22.222604,0.33,10,2,pending
+pay_toc3pdbv18of,cust_l4pffc5e,Sachin Kapoor,1836.0,INR,upi,success,,,,1,2026-08-19 22:40:26.222604,2026-08-19 22:40:26.222604,0.59,17,3,not_applicable
+pay_ms33ozue52fq,cust_mcqe6nx9,Nikhil Bhat,217.79,INR,credit_card,success,,,,1,2026-08-16 20:21:40.222604,2026-08-16 20:21:40.222604,0.49,14,4,not_applicable
+pay_7s46rlc004ci,cust_bjss7xw8,Sneha Kapoor,9161.0,INR,netbanking,success,,,,1,2026-08-24 14:20:21.222604,2026-08-24 14:20:21.222604,0.63,6,0,not_applicable
+pay_7teuf1lowwzf,cust_lm5g7kyf,Rajesh Desai,895.36,INR,upi,success,,,,1,2026-08-27 02:27:24.222604,2026-08-27 02:27:24.222604,0.5,10,5,not_applicable
+pay_tybbqh1hsonb,cust_0fazoeql,Reyansh Tiwari,281.21,INR,upi,success,,,,1,2026-08-20 01:42:03.222604,2026-08-20 01:42:03.222604,0.51,26,5,not_applicable
+pay_10ckrf5jxngx,cust_y0gswel6,Geeta Pillai,805.58,INR,upi,success,,,,1,2026-08-22 17:37:49.222604,2026-08-22 17:37:49.222604,0.51,11,4,not_applicable
+pay_a4az72a0sn1v,cust_bvi1g3gn,Sunita Malhotra,117.45,INR,upi,failed,INSUFFICIENT_FUNDS,Account balance below required amount,insufficient_funds,2,2026-08-22 10:17:27.223386,2026-08-22 10:32:27.223386,0.69,20,4,pending
+pay_nx32osa1v3g5,cust_w2dxbdp8,Rajesh Verma,34197.0,INR,netbanking,success,,,,1,2026-08-09 08:30:24.223386,2026-08-09 08:30:24.223386,0.73,12,0,not_applicable
+pay_xdujx5xqzody,cust_k3ufgqkw,Vikram Reddy,340.49,INR,upi,success,,,,1,2026-07-29 00:46:00.223386,2026-07-29 00:46:00.223386,0.74,24,1,not_applicable
+pay_7b6mh6ahu0sf,cust_ktjp8zx9,Manish Patel,174.72,INR,upi,success,,,,1,2026-08-01 07:36:35.223386,2026-08-01 07:36:35.223386,0.67,6,2,not_applicable
+pay_ysaa1l30r0qd,cust_dfyexy9o,Riya Shah,4191.0,INR,debit_card,success,,,,1,2026-08-02 17:04:29.223386,2026-08-02 17:04:29.223386,0.48,25,4,not_applicable
+pay_3p5xzi8acs4p,cust_y8iko8je,Manish Gupta,4627.0,INR,debit_card,success,,,,1,2026-08-06 17:15:21.223386,2026-08-06 17:15:21.223386,0.92,27,0,not_applicable
+pay_901xea8ey4lb,cust_jok3bbdc,Deepak Kumar,1474.0,INR,wallet,success,,,,1,2026-08-05 03:12:51.223386,2026-08-05 03:12:51.223386,0.94,0,2,not_applicable
+pay_du900qa7up3h,cust_3kfvssk6,Gaurav Iyer,997.18,INR,credit_card,success,,,,1,2026-08-18 18:09:09.223386,2026-08-18 18:09:09.223386,0.39,9,3,not_applicable
+pay_m0b8nd9f1e8f,cust_btgyk20z,Ashish Tiwari,9611.0,INR,debit_card,success,,,,1,2026-08-01 22:39:21.223386,2026-08-01 22:39:21.223386,0.64,12,5,not_applicable
+pay_84x2e80wtjud,cust_amfoz83h,Simran Patel,393.21,INR,debit_card,success,,,,1,2026-08-18 22:48:43.223912,2026-08-18 22:48:43.223912,0.52,13,4,not_applicable
+pay_b4kv4n1vryxa,cust_1jlzkevi,Sanjay Jain,8038.0,INR,upi,success,,,,1,2026-08-18 01:36:51.223912,2026-08-18 01:36:51.223912,0.72,8,4,not_applicable
+pay_p2x0yiwges07,cust_y0gswel6,Geeta Pillai,1284.0,INR,credit_card,success,,,,1,2026-08-22 17:16:27.223912,2026-08-22 17:16:27.223912,0.51,11,4,not_applicable
+pay_vbfnf2m60x5p,cust_897nncq2,Divya Mishra,9724.0,INR,upi,success,,,,1,2026-08-19 12:10:40.223912,2026-08-19 12:10:40.223912,0.95,23,5,not_applicable
+pay_gtpxqh49kga7,cust_6kv8lzgh,Rekha Bhat,985.11,INR,upi,success,,,,1,2026-08-24 03:18:18.223912,2026-08-24 03:18:18.223912,0.94,16,5,not_applicable
+pay_zjjvp82d6j7w,cust_njeguxwm,Arjun Kulkarni,1986.0,INR,debit_card,failed,GATEWAY_TIMEOUT,Bank server did not respond within timeout period,bank_timeout,2,2026-08-13 09:01:37.223912,2026-08-13 09:43:37.223912,0.46,9,5,pending
+pay_699c39kwsb95,cust_1g1edowa,Riya Shah,357.5,INR,netbanking,success,,,,1,2026-07-29 16:41:58.223912,2026-07-29 16:41:58.223912,0.4,26,2,not_applicable
+pay_37fiqzl7xqcs,cust_uthrg4jq,Geeta Verma,9477.0,INR,credit_card,success,,,,1,2026-08-06 08:07:08.223912,2026-08-06 08:07:08.223912,0.83,26,0,not_applicable
+pay_3qz1tbuzxl7k,cust_gh6u8a1l,Rahul Mehta,2309.0,INR,netbanking,success,,,,1,2026-08-22 23:34:50.223912,2026-08-22 23:34:50.223912,0.91,16,0,not_applicable
+pay_h4h3xufno3bw,cust_rwpb3dbd,Pankaj Bhat,4665.0,INR,upi,failed,INSUFFICIENT_FUNDS,Transaction declined due to low balance,insufficient_funds,1,2026-08-24 08:26:29.223912,2026-08-24 08:27:29.223912,0.6,21,0,pending
+pay_a21z6qvbud87,cust_1cz5geqy,Sachin Agarwal,33224.0,INR,credit_card,success,,,,1,2026-07-29 10:59:08.223912,2026-07-29 10:59:08.223912,0.62,9,5,not_applicable
+pay_jpqr36nrfy4y,cust_yqs9tusv,Rohan Singh,1661.0,INR,debit_card,success,,,,1,2026-08-26 22:44:52.223912,2026-08-26 22:44:52.223912,0.38,21,1,not_applicable
+pay_ef27cy8zs0n7,cust_u76mucgk,Tanvi Mehta,3306.0,INR,credit_card,success,,,,1,2026-08-13 19:16:24.223912,2026-08-13 19:16:24.223912,0.52,26,5,not_applicable
+pay_hejx43pn8o53,cust_35ztscgj,Ishaan Dubey,4054.0,INR,debit_card,success,,,,1,2026-08-17 00:35:59.223912,2026-08-17 00:35:59.223912,0.7,29,5,not_applicable
+pay_z3ujroz2p07d,cust_de1w9ckb,Simran Jain,1091.0,INR,debit_card,success,,,,1,2026-08-11 23:38:15.223912,2026-08-11 23:38:15.223912,0.71,27,4,not_applicable
+pay_nkssvu7uvtek,cust_6j48y2sa,Pallavi Pandey,1892.0,INR,netbanking,success,,,,1,2026-08-19 04:01:10.223912,2026-08-19 04:01:10.223912,0.43,15,0,not_applicable
+pay_l2pxjiq6adii,cust_sokqdq0a,Pankaj Kapoor,1492.0,INR,upi,success,,,,1,2026-08-11 18:50:56.223912,2026-08-11 18:50:56.223912,0.94,1,4,not_applicable
+pay_gqwof9cp73pg,cust_o4btcb3w,Nisha Kumar,677.19,INR,upi,success,,,,1,2026-08-05 19:18:47.223912,2026-08-05 19:18:47.223912,0.68,0,3,not_applicable
+pay_3ftdi40rklf7,cust_hj941jnk,Tarun Chopra,3454.0,INR,netbanking,success,,,,1,2026-08-11 20:17:10.223912,2026-08-11 20:17:10.223912,0.89,10,4,not_applicable
+pay_xflnrr2cbgv0,cust_h96pucw5,Ayaan Patel,3006.0,INR,upi,success,,,,1,2026-07-28 13:23:05.223912,2026-07-28 13:23:05.223912,0.68,15,4,not_applicable
+pay_hytwtvty9gcc,cust_2a2ogfey,Meera Rao,179.39,INR,upi,success,,,,1,2026-08-26 05:58:41.223912,2026-08-26 05:58:41.223912,0.51,15,2,not_applicable
+pay_rc4upk9cv68r,cust_n2dwvg0b,Sneha Chopra,1602.0,INR,wallet,failed,INTERNAL_ERROR,Internal server error during payment processing,technical_error,2,2026-07-29 05:33:45.223912,2026-07-29 05:45:45.223912,0.9,6,5,pending
+pay_v8kvf3mn22k3,cust_d8aalwma,Krishna Singh,369.52,INR,netbanking,success,,,,1,2026-08-06 11:54:16.223912,2026-08-06 11:54:16.223912,0.47,21,4,not_applicable
+pay_s53qzp2cuqcq,cust_bvi1g3gn,Sunita Malhotra,806.51,INR,wallet,success,,,,1,2026-08-26 09:16:55.223912,2026-08-26 09:16:55.223912,0.69,20,4,not_applicable
+pay_8zwf3f363mcd,cust_7n60pxa7,Mohit Verma,3622.0,INR,upi,success,,,,1,2026-08-15 08:44:59.223912,2026-08-15 08:44:59.223912,0.56,27,2,not_applicable
+pay_kvsxtpoz1ww1,cust_q7h290la,Ashish Malhotra,7812.0,INR,wallet,success,,,,1,2026-08-19 16:37:27.223912,2026-08-19 16:37:27.223912,0.9,2,5,not_applicable
+pay_uf1c0ss9s47v,cust_lnlhr6jg,Reyansh Sharma,6065.0,INR,wallet,success,,,,1,2026-08-25 02:33:17.223912,2026-08-25 02:33:17.223912,0.83,15,5,not_applicable
+pay_5ommxtclqgii,cust_w2dxbdp8,Rajesh Verma,19091.0,INR,netbanking,success,,,,1,2026-08-25 04:58:18.223912,2026-08-25 04:58:18.223912,0.73,12,0,not_applicable
+pay_1vmynmmi4gf2,cust_y3zy594j,Riya Nair,5323.0,INR,upi,success,,,,1,2026-08-24 15:24:49.223912,2026-08-24 15:24:49.223912,0.75,23,5,not_applicable
+pay_6expjkmwn8fy,cust_blskxkan,Neha Saxena,345.3,INR,upi,success,,,,1,2026-08-20 11:52:16.223912,2026-08-20 11:52:16.223912,0.6,19,5,not_applicable
+pay_nk8sjnxkx33p,cust_6j48y2sa,Pallavi Pandey,1224.0,INR,upi,failed,AUTH_FAILED,Authentication timeout - customer did not complete verification,authentication_failure,1,2026-08-06 12:11:44.225439,2026-08-06 13:10:44.225439,0.43,15,0,pending
+pay_s2i2avvhbg8x,cust_luh2y881,Priya Rao,16302.0,INR,upi,success,,,,1,2026-08-23 09:26:02.225439,2026-08-23 09:26:02.225439,0.59,11,1,not_applicable
+pay_00hqi4m876b3,cust_m1cihas0,Suresh Khanna,299.16,INR,credit_card,failed,OTP_EXPIRED,Authentication timeout - customer did not complete verification,authentication_failure,2,2026-08-16 03:35:10.225439,2026-08-16 03:44:10.225439,0.82,26,1,pending
+pay_6jntz8p89qic,cust_n3n1hx61,Nisha Saxena,1475.0,INR,credit_card,success,,,,1,2026-07-28 05:51:17.225439,2026-07-28 05:51:17.225439,0.56,8,0,not_applicable
+pay_5iw6za5pxq82,cust_ir7dr57z,Pooja Reddy,314.82,INR,credit_card,success,,,,1,2026-08-18 19:37:57.225439,2026-08-18 19:37:57.225439,0.84,13,3,not_applicable
+pay_k6veb2x82zfd,cust_o1ckw35l,Manish Verma,846.6,INR,upi,success,,,,1,2026-08-11 20:04:25.225439,2026-08-11 20:04:25.225439,0.67,24,5,not_applicable
+pay_olhe6brqla8y,cust_vh7yq3fg,Geeta Iyer,1518.0,INR,credit_card,success,,,,1,2026-08-18 22:45:46.225439,2026-08-18 22:45:46.225439,0.62,1,4,not_applicable
+pay_fvf3qm56fhqi,cust_5l9itqy3,Sanjay Kumar,44557.0,INR,upi,success,,,,1,2026-08-14 19:12:37.225439,2026-08-14 19:12:37.225439,0.48,12,3,not_applicable
+pay_mmtcbqtq9slv,cust_ihn7xtg4,Ayaan Chopra,4007.0,INR,upi,success,,,,1,2026-08-24 11:43:11.225439,2026-08-24 11:43:11.225439,0.96,3,0,not_applicable
+pay_z9r9bfagvcba,cust_o5qq823n,Neha Sharma,583.07,INR,wallet,success,,,,1,2026-08-14 12:01:35.225439,2026-08-14 12:01:35.225439,0.97,5,1,not_applicable
+pay_1a75ufe6knaa,cust_bjss7xw8,Sneha Kapoor,1223.0,INR,debit_card,success,,,,1,2026-08-01 16:21:34.225439,2026-08-01 16:21:34.225439,0.63,6,0,not_applicable
+pay_96rgdz7cs2vx,cust_y8iko8je,Manish Gupta,545.05,INR,upi,success,,,,1,2026-08-02 23:47:33.225439,2026-08-02 23:47:33.225439,0.92,27,0,not_applicable
+pay_q5h27umztnix,cust_smhsr5bb,Tanvi Saxena,1569.0,INR,netbanking,failed,INSUFFICIENT_FUNDS,Transaction declined due to low balance,insufficient_funds,1,2026-07-29 08:28:09.225439,2026-07-29 09:04:09.225439,0.46,14,0,pending
+pay_e3pz96fmgz0t,cust_nr20tuod,Manish Mishra,1391.0,INR,debit_card,success,,,,1,2026-08-13 18:14:37.225439,2026-08-13 18:14:37.225439,0.46,15,1,not_applicable
+pay_6fg9jb4poi0g,cust_qa6u0vun,Akash Reddy,4742.0,INR,upi,success,,,,1,2026-08-18 05:03:46.225439,2026-08-18 05:03:46.225439,0.51,6,5,not_applicable
+pay_hx9zazkhngn6,cust_mxpu3gp2,Neha Kapoor,288.79,INR,debit_card,success,,,,1,2026-08-24 03:12:47.225439,2026-08-24 03:12:47.225439,0.64,4,2,not_applicable
+pay_cpjuq02ix7vd,cust_thqfejh7,Manish Bansal,217.57,INR,upi,failed,CARD_EXPIRED,Payment method expired or invalid,payment_method_error,2,2026-08-08 05:17:58.225439,2026-08-08 06:12:58.225439,0.31,5,2,pending
+pay_8z1ey39qay9h,cust_9rg3mvdz,Sunita Kapoor,2526.0,INR,upi,success,,,,1,2026-08-26 07:21:21.225439,2026-08-26 07:21:21.225439,0.75,26,0,not_applicable
+pay_jzxhk9kkxf40,cust_d8aalwma,Krishna Singh,935.48,INR,upi,success,,,,1,2026-08-21 11:16:03.225439,2026-08-21 11:16:03.225439,0.47,21,4,not_applicable
+pay_jkavqduuetwe,cust_amfoz83h,Simran Patel,2065.0,INR,debit_card,success,,,,1,2026-08-22 10:51:11.226446,2026-08-22 10:51:11.226446,0.52,13,4,not_applicable
+pay_xa6s8ht77eux,cust_bcuuusmn,Arjun Mishra,5015.0,INR,upi,success,,,,1,2026-08-18 12:51:15.226446,2026-08-18 12:51:15.226446,0.55,8,4,not_applicable
+pay_wvm9wmazzj2y,cust_0l7gnc1w,Suresh Khanna,1110.0,INR,upi,success,,,,1,2026-08-13 11:10:56.226446,2026-08-13 11:10:56.226446,0.89,18,1,not_applicable
+pay_2xtak426rtkj,cust_fq842kjk,Kavya Gupta,4450.0,INR,netbanking,success,,,,1,2026-08-03 18:03:36.226446,2026-08-03 18:03:36.226446,0.51,29,3,not_applicable
+pay_50l6bfljbthz,cust_n3n1hx61,Nisha Saxena,709.6,INR,credit_card,failed,INSUFFICIENT_FUNDS,Insufficient funds in customer account,insufficient_funds,1,2026-08-07 20:37:52.226446,2026-08-07 21:02:52.226446,0.56,8,0,pending
+pay_6gt8g7p336te,cust_uthrg4jq,Geeta Verma,425.93,INR,debit_card,failed,OTP_EXPIRED,3D Secure authentication not completed,authentication_failure,1,2026-08-16 18:37:38.226446,2026-08-16 19:22:38.226446,0.83,26,0,pending
+pay_gdrlu3jq3wli,cust_9bhwd1iv,Ishaan Chopra,867.92,INR,upi,success,,,,1,2026-08-19 21:14:05.226446,2026-08-19 21:14:05.226446,0.77,24,4,not_applicable
+pay_zqf6ci4sopv7,cust_y0gswel6,Geeta Pillai,1897.0,INR,upi,success,,,,1,2026-08-14 16:54:11.226446,2026-08-14 16:54:11.226446,0.51,11,4,not_applicable
+pay_chyhqwo5qiba,cust_09kyyt25,Meera Bhat,1784.0,INR,upi,failed,AUTH_FAILED,3D Secure authentication not completed,authentication_failure,1,2026-08-03 08:15:04.226446,2026-08-03 09:01:04.226446,0.65,25,3,pending
+pay_jblynrrtbnik,cust_sv4dbhel,Sneha Pandey,43011.0,INR,netbanking,failed,CARD_DECLINED,Invalid UPI VPA - payment could not be routed,payment_method_error,3,2026-08-24 22:15:40.226446,2026-08-24 22:51:40.226446,0.53,11,3,pending
+pay_xaiuwuug12mi,cust_de1w9ckb,Simran Jain,175.9,INR,upi,success,,,,1,2026-07-31 02:28:45.227448,2026-07-31 02:28:45.227448,0.71,27,4,not_applicable
+pay_p6340vcm8yds,cust_lat0e7or,Pallavi Chopra,21932.0,INR,netbanking,success,,,,1,2026-08-23 11:53:47.227448,2026-08-23 11:53:47.227448,0.55,4,0,not_applicable
+pay_ozcrqkh01nec,cust_uo0rs2xp,Pooja Joshi,3733.0,INR,credit_card,success,,,,1,2026-08-13 03:55:51.227448,2026-08-13 03:55:51.227448,0.39,0,4,not_applicable
+pay_f54f04d2exu9,cust_fm1z3xzz,Arjun Malhotra,443.54,INR,credit_card,failed,BANK_TIMEOUT,Bank server did not respond within timeout period,bank_timeout,1,2026-08-07 08:44:02.227448,2026-08-07 09:20:02.227448,0.64,14,0,pending
+pay_bne9sngr2qku,cust_9rg3mvdz,Sunita Kapoor,2128.0,INR,upi,success,,,,1,2026-08-18 15:44:21.227448,2026-08-18 15:44:21.227448,0.75,26,0,not_applicable
+pay_c9x0kt4m2ala,cust_ou8egt3t,Nisha Sinha,4526.0,INR,debit_card,success,,,,1,2026-08-22 12:02:12.227448,2026-08-22 12:02:12.227448,0.36,25,2,not_applicable
+pay_8z7qbkjju7ol,cust_flh8xa1e,Nikhil Mehta,1907.0,INR,upi,success,,,,1,2026-07-31 10:03:27.227448,2026-07-31 10:03:27.227448,0.6,29,4,not_applicable
+pay_je4982i9zyhm,cust_7igunn2l,Amit Rao,1870.0,INR,netbanking,success,,,,1,2026-08-12 11:44:16.227448,2026-08-12 11:44:16.227448,0.42,7,0,not_applicable
+pay_roqr1rbfm3zg,cust_ou8egt3t,Nisha Sinha,363.08,INR,upi,success,,,,1,2026-08-25 03:28:36.227448,2026-08-25 03:28:36.227448,0.36,25,2,not_applicable
+pay_dfxmiipfdal1,cust_epugyrsr,Manish Kapoor,8639.0,INR,netbanking,success,,,,1,2026-08-09 06:38:20.227448,2026-08-09 06:38:20.227448,0.49,4,0,not_applicable
+pay_2hmjkx4zu8db,cust_tw1d6wx7,Aditya Malhotra,1149.0,INR,netbanking,success,,,,1,2026-08-04 17:08:35.227448,2026-08-04 17:08:35.227448,0.66,23,2,not_applicable
+pay_w08560enmr8x,cust_j0uf169l,Sai Verma,9613.0,INR,debit_card,success,,,,1,2026-08-08 15:31:04.227448,2026-08-08 15:31:04.227448,0.47,3,4,not_applicable
+pay_q0epduc1il8p,cust_1jlzkevi,Sanjay Jain,738.84,INR,upi,success,,,,1,2026-08-21 22:40:06.228446,2026-08-21 22:40:06.228446,0.72,8,4,not_applicable
+pay_j3vt8jq56yg9,cust_h0rf3op4,Nisha Khanna,43551.0,INR,upi,success,,,,1,2026-08-14 02:03:34.228446,2026-08-14 02:03:34.228446,0.51,30,5,not_applicable
+pay_kwvbnkhhapec,cust_m5by68x8,Vihaan Rao,1080.0,INR,debit_card,success,,,,1,2026-08-22 14:41:18.228446,2026-08-22 14:41:18.228446,0.71,5,4,not_applicable
+pay_k56nlwnzbstl,cust_i0vgi7h5,Ayaan Desai,124.8,INR,debit_card,failed,TECHNICAL_ERROR,Internal server error during payment processing,technical_error,2,2026-08-25 19:56:35.228446,2026-08-25 20:23:35.228446,0.67,11,1,pending
+pay_r8vf9sd54oev,cust_8sgbsreu,Vishal Bhat,442.79,INR,credit_card,success,,,,1,2026-08-17 08:29:50.228446,2026-08-17 08:29:50.228446,0.33,7,0,not_applicable
+pay_x2v8vkreymi3,cust_d1hprwgm,Ananya Agarwal,3493.0,INR,upi,success,,,,1,2026-07-28 03:35:15.228446,2026-07-28 03:35:15.228446,0.69,25,2,not_applicable
+pay_q026z26gz7eh,cust_j0uf169l,Sai Verma,4302.0,INR,wallet,failed,INSUFFICIENT_FUNDS,Transaction declined due to low balance,insufficient_funds,3,2026-08-15 14:02:39.228446,2026-08-15 14:44:39.228446,0.47,3,4,pending
+pay_zn2mpt687yf1,cust_krc1uqoe,Krishna Jain,360.3,INR,upi,success,,,,1,2026-08-27 03:27:37.228446,2026-08-27 03:27:37.228446,0.62,24,1,not_applicable
+pay_181qbx1co944,cust_4dptru0m,Pankaj Gupta,22187.0,INR,credit_card,success,,,,1,2026-08-22 08:19:30.228446,2026-08-22 08:19:30.228446,0.33,21,5,not_applicable
+pay_s562tkbag3vv,cust_u43j71cx,Anjali Nair,310.3,INR,upi,success,,,,1,2026-08-10 23:44:05.228446,2026-08-10 23:44:05.228446,0.31,0,3,not_applicable
+pay_w8x2hui49hp1,cust_z0hk1g1v,Swati Pillai,426.7,INR,credit_card,success,,,,1,2026-08-14 11:29:42.228994,2026-08-14 11:29:42.228994,0.51,5,5,not_applicable
+pay_lcot8ngod0an,cust_2s6a43yz,Suresh Iyer,1427.0,INR,credit_card,success,,,,1,2026-08-27 09:56:21.228994,2026-08-27 09:56:21.228994,0.41,22,0,not_applicable
+pay_9qk03acaqcs7,cust_ibn2o5qp,Pooja Verma,732.11,INR,credit_card,success,,,,1,2026-08-20 09:46:17.228994,2026-08-20 09:46:17.228994,0.55,10,3,not_applicable
+pay_q0pj3qygl9am,cust_3h06rrg2,Aditya Rao,7555.0,INR,credit_card,success,,,,1,2026-08-14 10:25:17.228994,2026-08-14 10:25:17.228994,0.85,12,2,not_applicable
+pay_uux9bne5488z,cust_6kv8lzgh,Rekha Bhat,3693.0,INR,netbanking,success,,,,1,2026-08-01 11:05:03.228994,2026-08-01 11:05:03.228994,0.94,16,5,not_applicable
+pay_3h9i6fe7988g,cust_a2w9pod6,Aditya Singh,8872.0,INR,netbanking,success,,,,1,2026-08-20 14:41:05.228994,2026-08-20 14:41:05.228994,0.78,5,0,not_applicable
+pay_ps8g9iob5oze,cust_nkc8t075,Rahul Singh,1046.0,INR,debit_card,success,,,,1,2026-08-17 14:20:22.228994,2026-08-17 14:20:22.228994,0.49,1,3,not_applicable
+pay_5p1nyuinh0kg,cust_0fazoeql,Reyansh Tiwari,1399.0,INR,wallet,success,,,,1,2026-08-20 22:47:34.228994,2026-08-20 22:47:34.228994,0.51,26,5,not_applicable
+pay_nway7hjblrfv,cust_v9w9a7e4,Pankaj Malhotra,1639.0,INR,netbanking,success,,,,1,2026-08-27 03:54:06.228994,2026-08-27 03:54:06.228994,0.85,28,5,not_applicable
+pay_0k6b596508qs,cust_tho0zdl5,Arjun Saxena,9525.0,INR,debit_card,success,,,,1,2026-08-03 20:35:36.228994,2026-08-03 20:35:36.228994,0.48,25,2,not_applicable
+pay_l6h3crrrcj62,cust_0xv7bp46,Tanvi Iyer,2867.0,INR,upi,success,,,,1,2026-08-25 20:48:30.228994,2026-08-25 20:48:30.228994,0.65,16,1,not_applicable
+pay_ros67wkkiwvn,cust_9rg3mvdz,Sunita Kapoor,2020.0,INR,credit_card,failed,GATEWAY_TIMEOUT,Transaction timed out at bank end,bank_timeout,1,2026-08-12 07:38:29.228994,2026-08-12 08:09:29.228994,0.75,26,0,pending
+pay_c84cy8cj23fj,cust_4asm9ffe,Ishaan Rao,239.93,INR,credit_card,success,,,,1,2026-08-04 04:10:22.228994,2026-08-04 04:10:22.228994,0.72,10,5,not_applicable
+pay_ybyd0ai3wlvc,cust_z93fobu1,Sachin Singh,3339.0,INR,upi,success,,,,1,2026-08-13 08:08:48.228994,2026-08-13 08:08:48.228994,0.44,0,2,not_applicable
+pay_0c12kf76mr9m,cust_tho0zdl5,Arjun Saxena,1835.0,INR,upi,success,,,,1,2026-08-24 11:42:49.228994,2026-08-24 11:42:49.228994,0.48,25,2,not_applicable
+pay_8qyspogz21hs,cust_9uimd7b5,Rekha Nair,1316.0,INR,debit_card,success,,,,1,2026-07-28 01:10:34.228994,2026-07-28 01:10:34.228994,0.75,18,5,not_applicable
+pay_1pno0xl862qj,cust_n7gk2hqt,Rekha Khanna,6989.0,INR,upi,success,,,,1,2026-07-30 23:51:50.228994,2026-07-30 23:51:50.228994,0.8,0,0,not_applicable
+pay_up1xdoawzusg,cust_n7gk2hqt,Rekha Khanna,1857.0,INR,upi,success,,,,1,2026-08-09 19:20:05.228994,2026-08-09 19:20:05.228994,0.8,0,0,not_applicable
+pay_wadjese7hcyk,cust_nr20tuod,Manish Mishra,2901.0,INR,debit_card,success,,,,1,2026-08-17 02:41:42.228994,2026-08-17 02:41:42.228994,0.46,15,1,not_applicable
+pay_2zqn0vaut653,cust_2z31cic0,Sunita Sharma,1553.0,INR,debit_card,success,,,,1,2026-08-14 23:40:25.228994,2026-08-14 23:40:25.228994,0.67,9,5,not_applicable
+pay_1lqay36rlys7,cust_oa0f0cn5,Simran Bhat,1654.0,INR,upi,success,,,,1,2026-07-30 02:16:49.228994,2026-07-30 02:16:49.228994,0.52,26,2,not_applicable
+pay_il6g3inm5o4w,cust_0l7gnc1w,Suresh Khanna,960.06,INR,netbanking,success,,,,1,2026-07-30 22:03:56.228994,2026-07-30 22:03:56.228994,0.89,18,1,not_applicable
+pay_vbgmzo424cty,cust_agw56img,Harsh Bansal,1506.0,INR,upi,success,,,,1,2026-08-08 01:55:29.228994,2026-08-08 01:55:29.228994,0.94,15,1,not_applicable
+pay_saprdv8x7zhl,cust_08rso6g2,Kavya Sinha,1613.0,INR,netbanking,failed,CONNECTION_RESET,Intermittent network failure,network_error,2,2026-08-10 16:22:38.229996,2026-08-10 16:26:38.229996,0.46,8,5,pending
+pay_p9l5o61rmj11,cust_rtn2zu5z,Aarav Joshi,334.67,INR,upi,success,,,,1,2026-08-17 10:24:32.229996,2026-08-17 10:24:32.229996,0.79,20,2,not_applicable
+pay_5kgpk6bzrt5t,cust_kj4w51ex,Geeta Kumar,1799.0,INR,upi,failed,BANK_TIMEOUT,Bank server did not respond within timeout period,bank_timeout,1,2026-08-11 16:56:56.229996,2026-08-11 17:41:56.229996,0.7,18,4,pending
+pay_jhytpb5q6y3m,cust_svno67m9,Riya Sinha,281.39,INR,upi,success,,,,1,2026-08-12 09:55:49.229996,2026-08-12 09:55:49.229996,0.37,4,0,not_applicable
+pay_0al9y5jq0s0y,cust_ru38ntah,Sachin Bansal,4065.0,INR,upi,success,,,,1,2026-07-29 23:44:59.229996,2026-07-29 23:44:59.229996,0.51,25,1,not_applicable
+pay_5l8sol5zzgno,cust_00h5ybyy,Rahul Sharma,39943.0,INR,debit_card,failed,BANK_TIMEOUT,Bank server did not respond within timeout period,bank_timeout,1,2026-08-06 18:33:33.229996,2026-08-06 18:58:33.229996,0.31,11,2,pending
+pay_vx1dly4n4ks5,cust_60iwj02y,Rajesh Malhotra,113.0,INR,upi,failed,GATEWAY_TIMEOUT,Payment gateway timeout - bank processing delayed,bank_timeout,1,2026-08-20 04:03:18.229996,2026-08-20 04:06:18.229996,0.33,29,1,pending
+pay_8tqm013zaamm,cust_2l45mb12,Amit Malhotra,1553.0,INR,credit_card,success,,,,1,2026-08-21 01:32:09.229996,2026-08-21 01:32:09.229996,0.71,18,4,not_applicable
+pay_qaxz8a8m5zs3,cust_lifyjgqu,Suresh Sharma,2291.0,INR,upi,success,,,,1,2026-08-12 11:58:47.229996,2026-08-12 11:58:47.229996,0.69,6,2,not_applicable
+pay_ll8vf3nyauzs,cust_j0uf169l,Sai Verma,4387.0,INR,upi,failed,CONNECTION_RESET,Connection reset during payment processing,network_error,2,2026-08-09 14:07:49.229996,2026-08-09 14:28:49.229996,0.47,3,4,pending
+pay_3g1flzavrdek,cust_n3n1hx61,Nisha Saxena,2194.0,INR,credit_card,failed,NETWORK_ERROR,Connection reset during payment processing,network_error,2,2026-07-29 11:49:12.229996,2026-07-29 12:04:12.229996,0.56,8,0,pending
+pay_zgib6iy2k907,cust_sv4dbhel,Sneha Pandey,1904.0,INR,wallet,success,,,,1,2026-08-26 13:40:11.229996,2026-08-26 13:40:11.229996,0.53,11,3,not_applicable
+pay_25szajgrjvj2,cust_hj8kymnu,Sanjay Saxena,846.98,INR,wallet,success,,,,1,2026-08-07 14:34:21.230525,2026-08-07 14:34:21.230525,0.37,26,4,not_applicable
+pay_a3nnl1p4u9c7,cust_i7ckpfmn,Riya Shah,431.83,INR,credit_card,failed,AUTH_FAILED,3D Secure authentication not completed,authentication_failure,3,2026-08-08 00:19:05.230525,2026-08-08 00:23:05.230525,0.51,3,1,pending
+pay_gu3n1lt31yx3,cust_leazjzwr,Varun Agarwal,1408.0,INR,upi,success,,,,1,2026-08-15 16:34:35.230525,2026-08-15 16:34:35.230525,0.96,10,5,not_applicable
+pay_fq6dqdrir9u8,cust_2a2ogfey,Meera Rao,2812.0,INR,credit_card,success,,,,1,2026-08-12 05:20:03.230525,2026-08-12 05:20:03.230525,0.51,15,2,not_applicable
+pay_vljota0glx4c,cust_u43j71cx,Anjali Nair,3444.0,INR,credit_card,success,,,,1,2026-08-22 10:00:35.230525,2026-08-22 10:00:35.230525,0.31,0,3,not_applicable
+pay_ekdlrm9qwwef,cust_kj4w51ex,Geeta Kumar,1301.0,INR,wallet,success,,,,1,2026-08-09 03:21:29.230525,2026-08-09 03:21:29.230525,0.7,18,4,not_applicable
+pay_kjjjwke795x3,cust_0xv7bp46,Tanvi Iyer,1644.0,INR,upi,success,,,,1,2026-08-09 16:06:18.230525,2026-08-09 16:06:18.230525,0.65,16,1,not_applicable
+pay_w6mg4x2oioux,cust_o4btcb3w,Nisha Kumar,2689.0,INR,upi,success,,,,1,2026-07-31 09:28:52.230525,2026-07-31 09:28:52.230525,0.68,0,3,not_applicable
+pay_2skiejvgm5rz,cust_dfyexy9o,Riya Shah,794.78,INR,wallet,success,,,,1,2026-08-04 04:40:14.230525,2026-08-04 04:40:14.230525,0.48,25,4,not_applicable
+pay_4thhmtc0b8nt,cust_webhzimw,Nisha Verma,34422.0,INR,upi,failed,CARD_EXPIRED,Payment method expired or invalid,payment_method_error,2,2026-08-08 22:28:22.230525,2026-08-08 23:19:22.230525,0.72,21,4,pending
+pay_pv0fsg6hu9hg,cust_35ztscgj,Ishaan Dubey,125.95,INR,upi,success,,,,1,2026-08-23 20:07:50.230525,2026-08-23 20:07:50.230525,0.7,29,5,not_applicable
+pay_j7rm5dvglyuz,cust_bedbra8o,Pallavi Gupta,3081.0,INR,upi,success,,,,1,2026-08-26 20:51:03.231017,2026-08-26 20:51:03.231017,0.98,2,5,not_applicable
+pay_irt6s2qo15ki,cust_z63w7k3v,Amit Iyer,409.05,INR,upi,success,,,,1,2026-08-15 13:27:59.231017,2026-08-15 13:27:59.231017,0.9,25,3,not_applicable
+pay_ak1vf1sbspyw,cust_jpxvbdls,Akash Kulkarni,316.62,INR,debit_card,success,,,,1,2026-08-05 13:21:49.231017,2026-08-05 13:21:49.231017,0.74,18,0,not_applicable
+pay_rmauz9gwhvao,cust_y8iko8je,Manish Gupta,438.03,INR,credit_card,success,,,,1,2026-08-24 09:13:39.231017,2026-08-24 09:13:39.231017,0.92,27,0,not_applicable
+pay_xus7wjlnthf0,cust_nkc8t075,Rahul Singh,1888.0,INR,netbanking,failed,LOW_BALANCE,Transaction declined due to low balance,insufficient_funds,1,2026-08-17 08:51:47.231017,2026-08-17 09:19:47.231017,0.49,1,3,pending
+pay_0xgg6axi7w52,cust_am5lt3g4,Kavya Saxena,4487.0,INR,upi,success,,,,1,2026-07-31 08:17:22.231017,2026-07-31 08:17:22.231017,0.64,29,2,not_applicable
+pay_e5dbe1797jd6,cust_zrxzzub0,Rohan Desai,478.13,INR,upi,success,,,,1,2026-08-02 06:05:14.231017,2026-08-02 06:05:14.231017,0.33,10,2,not_applicable
+pay_yazqi28x3lv5,cust_6fpnxlzv,Sai Singh,1190.0,INR,credit_card,success,,,,1,2026-08-08 04:41:09.231017,2026-08-08 04:41:09.231017,0.65,12,0,not_applicable
+pay_n3o78vpv9hh7,cust_hzz7uz9i,Anjali Mishra,3501.0,INR,netbanking,success,,,,1,2026-08-17 10:56:11.231017,2026-08-17 10:56:11.231017,0.94,23,0,not_applicable
+pay_bxd55pjyoukh,cust_4asm9ffe,Ishaan Rao,1053.0,INR,debit_card,success,,,,1,2026-08-11 19:25:53.231017,2026-08-11 19:25:53.231017,0.72,10,5,not_applicable
+pay_9kuq2bpxgang,cust_dfyexy9o,Riya Shah,322.39,INR,upi,success,,,,1,2026-08-22 04:49:56.231017,2026-08-22 04:49:56.231017,0.48,25,4,not_applicable
+pay_4kut80domw4i,cust_yqs9tusv,Rohan Singh,13390.0,INR,credit_card,success,,,,1,2026-08-15 05:45:15.231017,2026-08-15 05:45:15.231017,0.38,21,1,not_applicable
+pay_i86gme9ed3su,cust_3y1haknc,Shreya Kulkarni,586.2,INR,netbanking,success,,,,1,2026-07-31 09:49:48.231017,2026-07-31 09:49:48.231017,0.79,1,5,not_applicable
+pay_5d7y6mzsf111,cust_o4btcb3w,Nisha Kumar,1610.0,INR,netbanking,success,,,,1,2026-08-05 12:13:26.231017,2026-08-05 12:13:26.231017,0.68,0,3,not_applicable
+pay_cbiwchg333an,cust_h0rf3op4,Nisha Khanna,8179.0,INR,upi,failed,CONNECTION_RESET,Network connectivity issue during transaction,network_error,2,2026-08-16 14:04:19.231017,2026-08-16 14:12:19.231017,0.51,30,5,pending
+pay_b5cwzjnyd4d3,cust_q6aew9y3,Deepak Pillai,2675.0,INR,upi,failed,UNKNOWN_ERROR,Unknown error occurred during processing,unknown,1,2026-08-27 03:37:56.231017,2026-08-27 03:55:56.231017,0.98,1,4,pending
+pay_izeq0tjlhey5,cust_ohr78xbg,Aditya Chopra,435.73,INR,upi,failed,GATEWAY_TIMEOUT,Transaction timed out at bank end,bank_timeout,1,2026-08-03 20:26:27.231017,2026-08-03 20:49:27.231017,0.77,0,3,pending
+pay_m98h2bx2a0d7,cust_v3zpv9xs,Sai Sinha,2604.0,INR,debit_card,success,,,,1,2026-08-06 01:59:59.231017,2026-08-06 01:59:59.231017,0.9,26,4,not_applicable
+pay_ibg7asc2t6d7,cust_m69iwubt,Ashish Desai,417.94,INR,upi,success,,,,1,2026-08-03 21:19:24.231017,2026-08-03 21:19:24.231017,0.74,3,1,not_applicable
+pay_h6ji6n51mouo,cust_ds6w7x3n,Pallavi Malhotra,278.96,INR,netbanking,success,,,,1,2026-08-16 17:47:27.231017,2026-08-16 17:47:27.231017,0.59,12,4,not_applicable
+pay_wxm5vzuk4dr4,cust_e7lw6yfm,Nisha Dubey,548.56,INR,wallet,success,,,,1,2026-08-22 04:26:02.231017,2026-08-22 04:26:02.231017,0.69,9,2,not_applicable
+pay_lx7fwshofwu5,cust_dpmge9cy,Vikram Kapoor,6239.0,INR,credit_card,failed,SERVER_ERROR,Internal server error during payment processing,technical_error,1,2026-08-05 11:03:11.232008,2026-08-05 11:20:11.232008,0.38,30,4,pending
+pay_6kek9s0svk9x,cust_4dptru0m,Pankaj Gupta,33272.0,INR,upi,success,,,,1,2026-08-16 06:18:28.232008,2026-08-16 06:18:28.232008,0.33,21,5,not_applicable
+pay_yscwzj8hn6n6,cust_jso98de9,Aditya Chopra,1117.0,INR,wallet,success,,,,1,2026-08-16 12:37:26.232008,2026-08-16 12:37:26.232008,0.3,26,5,not_applicable
+pay_7lx5amlz7r7c,cust_0r540kiq,Neha Rao,40537.0,INR,netbanking,success,,,,1,2026-08-17 09:38:09.232008,2026-08-17 09:38:09.232008,0.92,19,2,not_applicable
+pay_rqavqzpi7jxr,cust_bkro99eg,Ishaan Tiwari,226.0,INR,upi,success,,,,1,2026-08-16 00:51:17.232008,2026-08-16 00:51:17.232008,0.76,19,1,not_applicable
+pay_cmxfxjt7gqfo,cust_0um9fnsa,Deepak Reddy,1154.0,INR,netbanking,success,,,,1,2026-08-22 23:41:34.232008,2026-08-22 23:41:34.232008,0.31,16,2,not_applicable
+pay_ywmmqsaeeb4w,cust_ncyts4sb,Reyansh Desai,9233.0,INR,netbanking,success,,,,1,2026-08-17 22:12:10.232008,2026-08-17 22:12:10.232008,0.58,6,1,not_applicable
+pay_qqhefqy26lep,cust_37sxfs2g,Sunita Kumar,10585.0,INR,credit_card,success,,,,1,2026-08-25 11:19:25.232008,2026-08-25 11:19:25.232008,0.56,12,0,not_applicable
+pay_sek6mepk44yo,cust_tw1d6wx7,Aditya Malhotra,4078.0,INR,upi,success,,,,1,2026-08-12 02:23:15.232008,2026-08-12 02:23:15.232008,0.66,23,2,not_applicable
+pay_kq4sn5fm9hm0,cust_v9b9jac4,Pooja Shah,101.14,INR,wallet,success,,,,1,2026-08-15 11:50:28.232008,2026-08-15 11:50:28.232008,0.94,5,4,not_applicable
+pay_m2345bu22edm,cust_3j8v1e4c,Swati Nair,320.06,INR,debit_card,success,,,,1,2026-08-20 11:27:07.232008,2026-08-20 11:27:07.232008,0.69,21,1,not_applicable
+pay_xacfxpx6eyus,cust_mm14dq6e,Vihaan Chopra,1115.0,INR,debit_card,success,,,,1,2026-08-04 17:01:53.232008,2026-08-04 17:01:53.232008,0.65,7,2,not_applicable
+pay_idsyv1dhwz2p,cust_grwtbn0z,Rohan Reddy,494.82,INR,wallet,failed,NETWORK_ERROR,Connection reset during payment processing,network_error,2,2026-08-23 05:14:56.232008,2026-08-23 05:20:56.232008,0.95,2,2,pending
+pay_hhxdefqpyt58,cust_ykdgog5o,Shreya Dubey,4097.0,INR,debit_card,success,,,,1,2026-08-26 18:57:19.232008,2026-08-26 18:57:19.232008,0.6,2,5,not_applicable
+pay_4zwjbmy4mjfc,cust_mrg48srz,Rahul Sinha,3228.0,INR,credit_card,success,,,,1,2026-08-10 04:10:10.232008,2026-08-10 04:10:10.232008,0.61,17,0,not_applicable
+pay_vxklwkned4kc,cust_vs2udycl,Divya Gupta,190.86,INR,upi,success,,,,1,2026-08-20 02:09:32.232008,2026-08-20 02:09:32.232008,0.38,0,4,not_applicable
+pay_seqs6vzkg99v,cust_zipz47su,Harsh Singh,6621.0,INR,wallet,success,,,,1,2026-08-27 00:58:28.232008,2026-08-27 00:58:28.232008,0.75,21,3,not_applicable
+pay_z57tho133ffj,cust_17n50nhy,Pooja Kulkarni,345.6,INR,debit_card,success,,,,1,2026-08-10 14:03:09.232008,2026-08-10 14:03:09.232008,0.74,7,2,not_applicable
+pay_wtr9hiojdwws,cust_3j8v1e4c,Swati Nair,481.96,INR,debit_card,success,,,,1,2026-08-18 14:59:31.232008,2026-08-18 14:59:31.232008,0.69,21,1,not_applicable
+pay_brwfsw1k9gt1,cust_38e34v3j,Sneha Kumar,596.53,INR,netbanking,success,,,,1,2026-07-28 13:19:42.232008,2026-07-28 13:19:42.232008,0.37,30,4,not_applicable
+pay_2w1nr1z20coz,cust_h96pucw5,Ayaan Patel,2822.0,INR,credit_card,success,,,,1,2026-08-23 08:22:37.232008,2026-08-23 08:22:37.232008,0.68,15,4,not_applicable
+pay_xv3gsksbzkty,cust_ykdgog5o,Shreya Dubey,4941.0,INR,wallet,success,,,,1,2026-08-01 07:00:25.232008,2026-08-01 07:00:25.232008,0.6,2,5,not_applicable
+pay_stcqkv3pwk4m,cust_nkc8t075,Rahul Singh,5188.0,INR,netbanking,success,,,,1,2026-08-14 17:29:44.232008,2026-08-14 17:29:44.232008,0.49,1,3,not_applicable
+pay_3k1c6a5l7y83,cust_dy0j4rmj,Pallavi Kapoor,2834.0,INR,netbanking,success,,,,1,2026-07-29 06:30:35.232008,2026-07-29 06:30:35.232008,0.4,1,3,not_applicable
+pay_8ed3p3ntozzq,cust_lnlhr6jg,Reyansh Sharma,3296.0,INR,credit_card,success,,,,1,2026-08-27 15:52:31.233007,2026-08-27 15:52:31.233007,0.83,15,5,not_applicable
+pay_olbtiouuu087,cust_u76mucgk,Tanvi Mehta,239.9,INR,debit_card,success,,,,1,2026-08-19 22:16:18.233007,2026-08-19 22:16:18.233007,0.52,26,5,not_applicable
+pay_pc5mlczbdj58,cust_luh2y881,Priya Rao,37962.0,INR,credit_card,success,,,,1,2026-08-10 01:12:43.233007,2026-08-10 01:12:43.233007,0.59,11,1,not_applicable
+pay_0zxpue4acs9i,cust_o1ckw35l,Manish Verma,3513.0,INR,debit_card,success,,,,1,2026-07-28 23:20:33.233007,2026-07-28 23:20:33.233007,0.67,24,5,not_applicable
+pay_2fm3u9xqnapw,cust_li5hmpwk,Krishna Patel,222.12,INR,debit_card,failed,TECHNICAL_ERROR,System error - payment could not be processed,technical_error,2,2026-08-22 03:07:56.233007,2026-08-22 03:37:56.233007,0.87,14,5,pending
+pay_23jp953cx2jb,cust_ahoaqvfg,Gaurav Rao,2055.0,INR,debit_card,success,,,,1,2026-08-04 10:34:23.233007,2026-08-04 10:34:23.233007,0.77,25,5,not_applicable
+pay_u914ib5ygril,cust_01pnu8bp,Harsh Kapoor,5186.0,INR,netbanking,success,,,,1,2026-07-27 23:05:44.233520,2026-07-27 23:05:44.233520,0.3,28,2,not_applicable
+pay_6cnpqcfi6s75,cust_hz1v6dg5,Swati Kulkarni,4186.0,INR,upi,failed,BANK_TIMEOUT,Transaction timed out at bank end,bank_timeout,1,2026-08-08 18:46:26.233520,2026-08-08 19:39:26.233520,0.51,2,0,pending
+pay_1x5z8dabtu5l,cust_k3ufgqkw,Vikram Reddy,4034.0,INR,upi,success,,,,1,2026-08-10 23:32:34.233520,2026-08-10 23:32:34.233520,0.74,24,1,not_applicable
+pay_ubnmgwd4i1pw,cust_bran6pjm,Nikhil Agarwal,7749.0,INR,credit_card,success,,,,1,2026-08-19 16:30:03.233520,2026-08-19 16:30:03.233520,0.71,29,4,not_applicable
+pay_o2n9wgvrehob,cust_l4pffc5e,Sachin Kapoor,312.21,INR,upi,success,,,,1,2026-08-02 07:51:20.233520,2026-08-02 07:51:20.233520,0.59,17,3,not_applicable
+pay_ri5xw9bp2gfj,cust_tho0zdl5,Arjun Saxena,127.42,INR,credit_card,success,,,,1,2026-08-14 15:48:00.233520,2026-08-14 15:48:00.233520,0.48,25,2,not_applicable
+pay_7hbhc3beao3o,cust_358ji5v1,Pankaj Verma,2215.0,INR,wallet,success,,,,1,2026-08-22 16:49:04.233520,2026-08-22 16:49:04.233520,0.74,16,3,not_applicable
+pay_yt1w31okp7wb,cust_clnp6jw9,Kavya Patel,3342.0,INR,netbanking,success,,,,1,2026-07-28 10:09:20.233520,2026-07-28 10:09:20.233520,0.6,8,2,not_applicable
+pay_56a1hwk0frgn,cust_xq5odw7e,Varun Patel,1189.0,INR,wallet,success,,,,1,2026-08-08 11:03:38.233520,2026-08-08 11:03:38.233520,0.73,21,4,not_applicable
+pay_lvtj0bnolaip,cust_01pnu8bp,Harsh Kapoor,1656.0,INR,credit_card,success,,,,1,2026-08-01 00:59:30.234548,2026-08-01 00:59:30.234548,0.3,28,2,not_applicable
+pay_whmubab3kd5p,cust_ou8egt3t,Nisha Sinha,3596.0,INR,upi,success,,,,1,2026-07-28 20:33:17.234548,2026-07-28 20:33:17.234548,0.36,25,2,not_applicable
+pay_ee3fu067kh4j,cust_flh8xa1e,Nikhil Mehta,3256.0,INR,debit_card,success,,,,1,2026-08-10 00:09:39.234548,2026-08-10 00:09:39.234548,0.6,29,4,not_applicable
+pay_3f197foda10t,cust_c05ojkg0,Karan Mishra,2499.0,INR,netbanking,success,,,,1,2026-08-06 23:09:31.234548,2026-08-06 23:09:31.234548,0.64,6,0,not_applicable
+pay_0bjc4lip2pq3,cust_z93fobu1,Sachin Singh,338.29,INR,credit_card,failed,LOW_BALANCE,Transaction declined due to low balance,insufficient_funds,1,2026-08-05 14:03:39.234548,2026-08-05 14:57:39.234548,0.44,0,2,pending
+pay_twyk6fpgf4rh,cust_leazjzwr,Varun Agarwal,9008.0,INR,debit_card,success,,,,1,2026-08-14 21:55:36.234548,2026-08-14 21:55:36.234548,0.96,10,5,not_applicable
+pay_qe6b2voxx0sp,cust_6fpnxlzv,Sai Singh,2345.0,INR,credit_card,failed,SERVER_ERROR,Technical failure in payment pipeline,technical_error,1,2026-08-08 20:35:31.234548,2026-08-08 21:17:31.234548,0.65,12,0,pending
+pay_dcf0x0mtui8s,cust_wahmh1c5,Nikhil Mishra,1336.0,INR,credit_card,success,,,,1,2026-08-04 15:15:29.234548,2026-08-04 15:15:29.234548,0.54,23,0,not_applicable
+pay_srtr3pxxqy9l,cust_mrg48srz,Rahul Sinha,2431.0,INR,netbanking,success,,,,1,2026-08-25 17:03:56.234548,2026-08-25 17:03:56.234548,0.61,17,0,not_applicable
+pay_06tij368j3om,cust_dfyexy9o,Riya Shah,3061.0,INR,upi,success,,,,1,2026-08-02 23:59:28.234548,2026-08-02 23:59:28.234548,0.48,25,4,not_applicable
+pay_12hu7l8zfy6d,cust_bmbbv70b,Sanjay Mehta,1590.0,INR,upi,success,,,,1,2026-08-07 18:13:14.234548,2026-08-07 18:13:14.234548,0.51,29,2,not_applicable
+pay_upx9fn2b4sj0,cust_mm14dq6e,Vihaan Chopra,162.05,INR,credit_card,success,,,,1,2026-08-17 15:39:51.234548,2026-08-17 15:39:51.234548,0.65,7,2,not_applicable
+pay_gch6bcbu0f8g,cust_v9b9jac4,Pooja Shah,999.56,INR,debit_card,success,,,,1,2026-08-12 00:02:44.234548,2026-08-12 00:02:44.234548,0.94,5,4,not_applicable
+pay_ap7s6x9fkho7,cust_amfoz83h,Simran Patel,166.82,INR,upi,success,,,,1,2026-08-04 05:39:15.234548,2026-08-04 05:39:15.234548,0.52,13,4,not_applicable
+pay_1s77p5253dfu,cust_99uchba4,Aarav Patel,1136.0,INR,credit_card,success,,,,1,2026-08-20 22:58:12.234548,2026-08-20 22:58:12.234548,0.91,27,1,not_applicable
+pay_xobx0892lht6,cust_flh8xa1e,Nikhil Mehta,436.93,INR,upi,success,,,,1,2026-08-06 12:21:15.235557,2026-08-06 12:21:15.235557,0.6,29,4,not_applicable
+pay_0hkuydgpkvcy,cust_ihn7xtg4,Ayaan Chopra,35638.0,INR,credit_card,success,,,,1,2026-08-06 13:03:16.235557,2026-08-06 13:03:16.235557,0.96,3,0,not_applicable
+pay_esxb39qmsq7i,cust_btgyk20z,Ashish Tiwari,4993.0,INR,upi,success,,,,1,2026-07-29 05:38:47.235557,2026-07-29 05:38:47.235557,0.64,12,5,not_applicable
+pay_7bytja8x34g3,cust_uatpt2fo,Divya Joshi,30557.0,INR,upi,success,,,,1,2026-08-10 10:27:41.235557,2026-08-10 10:27:41.235557,0.51,10,5,not_applicable
+pay_7iejiudg1coy,cust_35ztscgj,Ishaan Dubey,8846.0,INR,credit_card,success,,,,1,2026-08-11 22:46:20.235557,2026-08-11 22:46:20.235557,0.7,29,5,not_applicable
+pay_7j1l5xezrt6i,cust_xiokg49w,Rekha Nair,1141.0,INR,debit_card,success,,,,1,2026-08-22 03:42:25.235557,2026-08-22 03:42:25.235557,0.73,13,2,not_applicable
+pay_b0i3nopb6sdd,cust_am5lt3g4,Kavya Saxena,1144.0,INR,upi,failed,SERVER_ERROR,Internal server error during payment processing,technical_error,2,2026-08-11 16:10:15.235557,2026-08-11 17:04:15.235557,0.64,29,2,pending
+pay_e7lerufa81e9,cust_n2dwvg0b,Sneha Chopra,1114.0,INR,debit_card,success,,,,1,2026-08-12 16:00:46.235557,2026-08-12 16:00:46.235557,0.9,6,5,not_applicable
+pay_3tjvj1zezaae,cust_2s6a43yz,Suresh Iyer,37636.0,INR,upi,success,,,,1,2026-08-04 09:58:42.235557,2026-08-04 09:58:42.235557,0.41,22,0,not_applicable
+pay_drzd6zgbeemq,cust_uthrg4jq,Geeta Verma,7791.0,INR,netbanking,success,,,,1,2026-08-13 18:19:53.235557,2026-08-13 18:19:53.235557,0.83,26,0,not_applicable
+pay_0ykb3gifq82r,cust_hzz7uz9i,Anjali Mishra,4827.0,INR,upi,success,,,,1,2026-08-16 07:30:51.235557,2026-08-16 07:30:51.235557,0.94,23,0,not_applicable
+pay_jkuplg4d0yeu,cust_qf8wt1ou,Anjali Jain,774.27,INR,debit_card,success,,,,1,2026-07-29 02:46:30.235557,2026-07-29 02:46:30.235557,0.88,4,1,not_applicable
+pay_vyvp5oe8f0t5,cust_kj4w51ex,Geeta Kumar,1917.0,INR,upi,success,,,,1,2026-08-04 09:16:24.235557,2026-08-04 09:16:24.235557,0.7,18,4,not_applicable
+pay_jem2ajj1sceo,cust_tw1d6wx7,Aditya Malhotra,3183.0,INR,netbanking,success,,,,1,2026-08-22 07:14:54.235557,2026-08-22 07:14:54.235557,0.66,23,2,not_applicable
+pay_qymfzmru49fo,cust_yqs9tusv,Rohan Singh,2570.0,INR,credit_card,success,,,,1,2026-08-21 00:04:54.235557,2026-08-21 00:04:54.235557,0.38,21,1,not_applicable
+pay_lgvdfigup630,cust_mhr5nyj0,Vihaan Mishra,2470.0,INR,upi,success,,,,1,2026-08-26 03:54:45.235557,2026-08-26 03:54:45.235557,0.38,12,1,not_applicable
+pay_th6ajiylj0mk,cust_tw1d6wx7,Aditya Malhotra,426.1,INR,upi,success,,,,1,2026-08-10 05:35:25.235557,2026-08-10 05:35:25.235557,0.66,23,2,not_applicable
+pay_kyjjyrsfxxyt,cust_mdy9yddu,Amit Patel,7938.0,INR,upi,success,,,,1,2026-07-27 23:50:31.235557,2026-07-27 23:50:31.235557,0.61,18,0,not_applicable
+pay_3pbrzm96jal6,cust_s2gh0bqe,Suresh Joshi,1734.0,INR,credit_card,success,,,,1,2026-07-29 00:20:00.235557,2026-07-29 00:20:00.235557,0.68,17,0,not_applicable
+pay_n402181al2au,cust_ihn7xtg4,Ayaan Chopra,1708.0,INR,debit_card,success,,,,1,2026-08-24 00:23:26.235557,2026-08-24 00:23:26.235557,0.96,3,0,not_applicable
+pay_dp0lt0uyb21o,cust_c05ojkg0,Karan Mishra,44239.0,INR,netbanking,success,,,,1,2026-07-31 23:27:55.235557,2026-07-31 23:27:55.235557,0.64,6,0,not_applicable
+pay_p57rvos3ugms,cust_mhr5nyj0,Vihaan Mishra,1366.0,INR,credit_card,success,,,,1,2026-08-12 14:09:11.235557,2026-08-12 14:09:11.235557,0.38,12,1,not_applicable
+pay_ju33vhhaze8p,cust_px2zflz7,Krishna Reddy,200.49,INR,debit_card,success,,,,1,2026-08-05 04:56:18.235557,2026-08-05 04:56:18.235557,0.94,15,5,not_applicable
+pay_4tx3ikvitshc,cust_ifr8fa1w,Aditya Reddy,7252.0,INR,credit_card,success,,,,1,2026-08-12 21:26:15.236574,2026-08-12 21:26:15.236574,0.95,28,1,not_applicable
+pay_lese5l0xzgzw,cust_h0rf3op4,Nisha Khanna,1624.0,INR,upi,failed,3DS_FAILED,Authentication timeout - customer did not complete verification,authentication_failure,1,2026-08-23 21:15:08.236574,2026-08-23 22:11:08.236574,0.51,30,5,pending
+pay_eymiaxy8f83j,cust_dpmge9cy,Vikram Kapoor,360.98,INR,upi,success,,,,1,2026-08-04 06:25:44.236574,2026-08-04 06:25:44.236574,0.38,30,4,not_applicable
+pay_9kgbsg6bmaj7,cust_0fazoeql,Reyansh Tiwari,161.88,INR,upi,success,,,,1,2026-08-17 06:46:20.236574,2026-08-17 06:46:20.236574,0.51,26,5,not_applicable
+pay_uhga2ffdedgs,cust_bcuuusmn,Arjun Mishra,7306.0,INR,debit_card,success,,,,1,2026-08-27 07:52:41.236574,2026-08-27 07:52:41.236574,0.55,8,4,not_applicable
+pay_r242bfohl1mq,cust_ir7dr57z,Pooja Reddy,990.83,INR,debit_card,success,,,,1,2026-08-27 12:33:37.236574,2026-08-27 12:33:37.236574,0.84,13,3,not_applicable
+pay_p69u1cie2rbq,cust_99uchba4,Aarav Patel,3199.0,INR,credit_card,success,,,,1,2026-08-09 02:29:30.236574,2026-08-09 02:29:30.236574,0.91,27,1,not_applicable
+pay_1bs6fbnzx5m5,cust_35jvclrn,Varun Iyer,9215.0,INR,upi,success,,,,1,2026-08-05 15:28:46.236574,2026-08-05 15:28:46.236574,0.8,9,2,not_applicable
+pay_iz5x61vxhov4,cust_jq1ea5pg,Aarav Patel,24929.0,INR,credit_card,success,,,,1,2026-07-28 18:33:31.236574,2026-07-28 18:33:31.236574,0.84,19,5,not_applicable
+pay_2da2z3kkircc,cust_v9w9a7e4,Pankaj Malhotra,1975.0,INR,upi,success,,,,1,2026-08-17 09:10:54.236574,2026-08-17 09:10:54.236574,0.85,28,5,not_applicable
+pay_sjh3e5te6srd,cust_s2gh0bqe,Suresh Joshi,146.81,INR,debit_card,success,,,,1,2026-08-19 15:08:02.236574,2026-08-19 15:08:02.236574,0.68,17,0,not_applicable
+pay_ihnrl1beiv80,cust_8ofiv6st,Pankaj Reddy,5788.0,INR,wallet,success,,,,1,2026-08-06 22:37:04.236574,2026-08-06 22:37:04.236574,0.5,19,2,not_applicable
+pay_gmc1n335us6k,cust_k2zu80s9,Aarav Chopra,199.8,INR,upi,success,,,,1,2026-07-28 15:10:45.236574,2026-07-28 15:10:45.236574,0.59,11,1,not_applicable
+pay_lopdmcj3b1kk,cust_fgw0i7cw,Varun Dubey,414.24,INR,upi,success,,,,1,2026-08-27 13:36:06.236574,2026-08-27 13:36:06.236574,0.68,14,2,not_applicable
+pay_pzfc3njbw6r9,cust_7iubp63q,Arjun Kapoor,1001.0,INR,debit_card,failed,LOW_BALANCE,Insufficient funds in customer account,insufficient_funds,1,2026-08-13 22:10:33.236574,2026-08-13 22:42:33.236574,0.71,24,3,pending
+pay_umqx3t9wrkzf,cust_9uimd7b5,Rekha Nair,833.72,INR,debit_card,failed,INTERNAL_ERROR,Technical failure in payment pipeline,technical_error,1,2026-08-04 23:23:34.236574,2026-08-04 23:40:34.236574,0.75,18,5,pending
+pay_46yvr9m9wdvf,cust_jq1ea5pg,Aarav Patel,254.78,INR,upi,success,,,,1,2026-08-17 22:29:11.236574,2026-08-17 22:29:11.236574,0.84,19,5,not_applicable
+pay_9eb06f6jrlzc,cust_bedbra8o,Pallavi Gupta,9026.0,INR,credit_card,success,,,,1,2026-07-28 09:49:26.236574,2026-07-28 09:49:26.236574,0.98,2,5,not_applicable
+pay_fm3lxj93alo6,cust_lifyjgqu,Suresh Sharma,8410.0,INR,upi,success,,,,1,2026-08-12 22:36:11.236574,2026-08-12 22:36:11.236574,0.69,6,2,not_applicable
+pay_m8tza63o83z8,cust_g71hvj6o,Swati Verma,1983.0,INR,wallet,success,,,,1,2026-07-31 14:45:07.236574,2026-07-31 14:45:07.236574,0.55,30,4,not_applicable
+pay_vfv3dnlq3q71,cust_jpxvbdls,Akash Kulkarni,1132.0,INR,credit_card,success,,,,1,2026-08-10 03:28:33.236574,2026-08-10 03:28:33.236574,0.74,18,0,not_applicable
+pay_ham731ur1wxa,cust_lm5g7kyf,Rajesh Desai,4906.0,INR,debit_card,success,,,,1,2026-08-10 03:06:26.236574,2026-08-10 03:06:26.236574,0.5,10,5,not_applicable
+pay_ten2xt1lk8q8,cust_t3rmmf37,Nikhil Bansal,588.25,INR,credit_card,success,,,,1,2026-08-18 04:24:27.236574,2026-08-18 04:24:27.236574,0.84,29,1,not_applicable
+pay_pjy5ey8slc89,cust_na33q8zc,Sanjay Rao,1049.0,INR,credit_card,success,,,,1,2026-08-17 17:28:38.236574,2026-08-17 17:28:38.236574,0.32,26,0,not_applicable
+pay_bitonpojqs37,cust_r1lrrv0z,Arjun Saxena,9092.0,INR,upi,success,,,,1,2026-08-26 07:40:57.237644,2026-08-26 07:40:57.237644,0.7,25,3,not_applicable
+pay_ipi75owy4110,cust_mrg48srz,Rahul Sinha,3054.0,INR,upi,success,,,,1,2026-08-22 21:50:14.237644,2026-08-22 21:50:14.237644,0.61,17,0,not_applicable
+pay_u1xws2n6biqj,cust_8ij70gxx,Rohan Pillai,274.66,INR,upi,success,,,,1,2026-08-23 18:37:27.237644,2026-08-23 18:37:27.237644,0.92,23,2,not_applicable
+pay_g8fwj03lj6xf,cust_mxpu3gp2,Neha Kapoor,3664.0,INR,credit_card,success,,,,1,2026-08-27 16:09:24.237644,2026-08-27 16:09:24.237644,0.64,4,2,not_applicable
+pay_h1bx9bs1f8qv,cust_9bhwd1iv,Ishaan Chopra,352.04,INR,netbanking,success,,,,1,2026-08-16 22:15:02.237644,2026-08-16 22:15:02.237644,0.77,24,4,not_applicable
+pay_nrvdmytfhxjw,cust_q6aew9y3,Deepak Pillai,298.3,INR,credit_card,success,,,,1,2026-07-29 12:19:29.237644,2026-07-29 12:19:29.237644,0.98,1,4,not_applicable
+pay_rbhtqmufdrh1,cust_ltohp65j,Sanjay Pandey,3810.0,INR,netbanking,success,,,,1,2026-08-10 16:44:40.237644,2026-08-10 16:44:40.237644,0.37,16,5,not_applicable
+pay_qzwyyojjav5h,cust_69uc51et,Ananya Mishra,3298.0,INR,netbanking,failed,NETWORK_ERROR,Intermittent network failure,network_error,1,2026-08-12 15:21:37.237644,2026-08-12 15:41:37.237644,0.48,10,1,pending
+pay_x52ulxq38tng,cust_p82a551g,Anjali Kulkarni,6429.0,INR,credit_card,success,,,,1,2026-08-01 18:59:09.238396,2026-08-01 18:59:09.238396,0.63,18,5,not_applicable
+pay_829gsbh9s9xp,cust_q890byp2,Anjali Nair,3783.0,INR,wallet,success,,,,1,2026-08-10 05:28:25.238396,2026-08-10 05:28:25.238396,0.53,1,5,not_applicable
+pay_bj0azqmwz4w0,cust_4t8l91pu,Rajesh Reddy,797.21,INR,upi,success,,,,1,2026-08-10 16:36:45.238396,2026-08-10 16:36:45.238396,0.7,22,3,not_applicable
+pay_re5ggbkd1pi6,cust_q6aew9y3,Deepak Pillai,288.1,INR,upi,success,,,,1,2026-07-28 13:04:35.238396,2026-07-28 13:04:35.238396,0.98,1,4,not_applicable
+pay_651mzoncgctk,cust_v3zpv9xs,Sai Sinha,1752.0,INR,wallet,success,,,,1,2026-08-23 22:37:17.238396,2026-08-23 22:37:17.238396,0.9,26,4,not_applicable
+pay_6hycirdcwa9i,cust_wi9xu0p9,Pallavi Desai,375.07,INR,credit_card,success,,,,1,2026-08-14 04:37:05.238396,2026-08-14 04:37:05.238396,0.45,4,4,not_applicable
