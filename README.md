@@ -147,7 +147,15 @@ copy .env.example .env
 
 ### Run
 
-**Windows:**
+**With Docker Compose:**
+```bash
+docker compose up --build
+```
+- Frontend: http://localhost:3000
+- Backend API & Docs: http://localhost:8000/docs
+- Health Check: http://localhost:8000/health
+
+**Windows Batch:**
 ```bash
 start.bat
 ```
@@ -161,6 +169,13 @@ python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 # Terminal 2: Frontend
 cd frontend
 npm run dev
+```
+
+### Running Tests
+
+```bash
+cd backend
+pytest tests/ -v
 ```
 
 Open http://localhost:3000
