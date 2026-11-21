@@ -11,6 +11,7 @@ load_dotenv()
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
 from database.db import Base, engine, SessionLocal
 from database.seed import seed_database
 from api import payments, recovery, audit, dashboard, escalations, settings, guardrail_tests
@@ -55,5 +56,18 @@ app.include_router(guardrail_tests.router, prefix="/api/guardrails", tags=["Guar
 
 
 @app.get("/api/health")
+@app.get("/health")
 async def health():
     return {"status": "healthy", "service": "RecoverAI", "demo_mode": True}
+
+
+@app.get("/ready")
+async def readiness_check():
+    """Readiness probe checking database connectivity."""
+    try:
+        db = SessionLocal()
+        db.execute(text("SELECT 1"))
+        db.close()
+        return {"status": "ready", "database": "connected"}
+    except Exception as e:
+        return {"status": "degraded", "database": str(e)}
