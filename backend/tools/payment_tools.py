@@ -406,9 +406,11 @@ def stop_recovery(db: Session, payment_id: str, reason: str = "") -> dict:
 
 def record_audit_event(db: Session, payment_id: str, action: str, reason: str = "",
                         tool: str = "", result: str = "", amount: float = 0,
-                        policy: str = "", status: str = "") -> dict:
-    """Record an audit event."""
-    audit = AuditEvent(
+                        policy: str = "", status: str = "", merchant_id: str = "merch_demo") -> dict:
+    """Record a tamper-evident SHA-256 hash-chained audit event."""
+    from services.audit_chain import append_chained_audit_event
+    audit = append_chained_audit_event(
+        db=db,
         payment_id=payment_id,
         agent_action=action,
         reason=reason,
@@ -417,7 +419,7 @@ def record_audit_event(db: Session, payment_id: str, action: str, reason: str = 
         amount=amount,
         policy_check=policy,
         status=status,
+        merchant_id=merchant_id,
+        commit=True,
     )
-    db.add(audit)
-    db.commit()
-    return {"success": True, "audit_id": audit.id}
+    return {"success": True, "audit_id": audit.id, "event_hash": audit.event_hash, "prev_hash": audit.prev_hash}

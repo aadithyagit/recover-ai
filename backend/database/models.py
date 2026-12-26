@@ -52,12 +52,17 @@ class Payment(Base):
     # Payment link
     payment_link = Column(String, nullable=True)
 
+    # Multi-merchant isolation & lifecycle state machine
+    merchant_id = Column(String, index=True, nullable=False, default="merch_demo")
+    lifecycle_state = Column(String, index=True, nullable=False, default="failed")
+
 
 class AuditEvent(Base):
     __tablename__ = "audit_events"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     timestamp = Column(DateTime, default=datetime.utcnow, index=True)
+    merchant_id = Column(String, index=True, nullable=False, default="merch_demo")
     payment_id = Column(String, index=True, nullable=False)
     agent_action = Column(String, nullable=False)
     reason = Column(Text, nullable=True)
@@ -67,6 +72,9 @@ class AuditEvent(Base):
     policy_check = Column(Text, nullable=True)
     status = Column(String, nullable=True)
     details = Column(JSON, nullable=True)
+    # Tamper-evident SHA-256 hash chain fields
+    prev_hash = Column(String(64), nullable=True)
+    event_hash = Column(String(64), nullable=True, index=True)
 
 
 class DemoSettings(Base):
@@ -81,3 +89,91 @@ class DemoSettings(Base):
     payment_link_success_probability = Column(Float, default=0.55)
     reminder_success_probability = Column(Float, default=0.35)
     updated_at = Column(DateTime, default=datetime.utcnow)
+
+
+class WebhookEvent(Base):
+    """Persistent webhook log providing idempotency deduplication and replay auditing."""
+
+    __tablename__ = "webhook_events"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    idempotency_key = Column(String(128), unique=True, nullable=False, index=True)
+    merchant_id = Column(String(64), nullable=False, index=True, default="merch_demo")
+    event_type = Column(String(64), nullable=False)
+    normalized_status = Column(String(32), nullable=False)
+    payment_id = Column(String(64), nullable=True, index=True)
+    signature_valid = Column(Boolean, nullable=False, default=False)
+    payload_sha256 = Column(String(64), nullable=False)
+    event_timestamp = Column(Integer, nullable=True)
+    processing_status = Column(String(32), nullable=False, default="processed")
+    raw_summary = Column(JSON, nullable=True)
+    received_at = Column(DateTime, default=datetime.utcnow, index=True)
+
+
+class MerchantPolicy(Base):
+    """Per-merchant policy configuration bounded by hard safety invariants."""
+
+    __tablename__ = "merchant_policies"
+
+    merchant_id = Column(String(64), primary_key=True)
+    merchant_name = Column(String(128), nullable=False, default="Demo Merchant")
+    api_key_hash = Column(String(128), nullable=True)
+    retry_limit = Column(Integer, nullable=False, default=3)
+    message_limit = Column(Integer, nullable=False, default=2)
+    autonomous_amount_limit = Column(Float, nullable=False, default=10000.0)
+    recovery_window_hours = Column(Integer, nullable=False, default=72)
+    allowed_actions = Column(JSON, nullable=False, default=lambda: [
+        "RETRY_PAYMENT", "SCHEDULE_RETRY", "GENERATE_PAYMENT_LINK", "SEND_REMINDER", "ESCALATE", "STOP"
+    ])
+    escalation_rules = Column(JSON, nullable=False, default=lambda: {
+        "escalate_high_value": True,
+        "escalate_invalid_data": True,
+        "escalate_unknown_failure": True,
+    })
+    updated_at = Column(DateTime, default=datetime.utcnow)
+
+
+class RecoveryJob(Base):
+    """Queue item for async payment recovery with bounded retries, backoff, and DLQ."""
+
+    __tablename__ = "recovery_jobs"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    job_id = Column(String(64), unique=True, nullable=False, index=True)
+    idempotency_key = Column(String(128), unique=True, nullable=False, index=True)
+    merchant_id = Column(String(64), nullable=False, index=True, default="merch_demo")
+    payment_id = Column(String(64), nullable=False, index=True)
+    status = Column(String(32), nullable=False, default="queued", index=True)  # queued|processing|completed|retry_wait|dead_letter
+    attempts = Column(Integer, nullable=False, default=0)
+    max_attempts = Column(Integer, nullable=False, default=3)
+    next_run_at = Column(DateTime, default=datetime.utcnow, index=True)
+    last_error = Column(Text, nullable=True)
+    result_summary = Column(JSON, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow)
+
+
+class ToolExecutionLock(Base):
+    """Idempotency ledger preventing duplicate execution of agent tools for the same action key."""
+
+    __tablename__ = "tool_execution_locks"
+
+    execution_key = Column(String(160), primary_key=True)
+    payment_id = Column(String(64), nullable=False, index=True)
+    tool_name = Column(String(64), nullable=False)
+    outcome = Column(JSON, nullable=True)
+    executed_at = Column(DateTime, default=datetime.utcnow)
+
+
+class GatewayEvent(Base):
+    """Synthetic gateway settlement events used by the SQL/data financial reconciliation module."""
+
+    __tablename__ = "gateway_events"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    gateway_ref = Column(String(64), nullable=False, index=True)
+    merchant_id = Column(String(64), nullable=False, index=True, default="merch_demo")
+    payment_id = Column(String(64), nullable=False, index=True)
+    amount = Column(Float, nullable=False)
+    status = Column(String(32), nullable=False)  # success | failed | refunded
+    occurred_at = Column(DateTime, default=datetime.utcnow)
