@@ -1,9 +1,11 @@
 """Payments API."""
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import or_
+from agents.strategy_engine import recommend_with_explanation
 from database.db import get_db
 from database.models import Payment, AuditEvent
+from services.security import mask_email, mask_phone, resolve_merchant_id
 
 router = APIRouter()
 
@@ -11,15 +13,17 @@ router = APIRouter()
 @router.get("")
 def list_payments(
     db: Session = Depends(get_db),
+    merchant_id: str = Depends(resolve_merchant_id),
     status: str = Query(None),
     recovery_status: str = Query(None),
     search: str = Query(None),
+    mask_pii: bool = Query(True),
     page: int = Query(1, ge=1),
     per_page: int = Query(20, ge=1, le=100),
 ):
-    """List payments with filters, search, and pagination."""
-    query = db.query(Payment)
-    
+    """List payments scoped to the authenticated/active merchant with optional PII masking."""
+    query = db.query(Payment).filter(Payment.merchant_id == merchant_id)
+
     if status:
         query = query.filter(Payment.status == status)
     if recovery_status:
@@ -32,12 +36,13 @@ def list_payments(
                 Payment.customer_id.contains(search),
             )
         )
-    
+
     total = query.count()
     payments = query.order_by(Payment.created_at.desc()).offset((page - 1) * per_page).limit(per_page).all()
-    
+
     return {
-        "payments": [_payment_to_dict(p) for p in payments],
+        "merchant_id": merchant_id,
+        "payments": [_payment_to_dict(p, mask_pii=mask_pii) for p in payments],
         "total": total,
         "page": page,
         "per_page": per_page,
@@ -45,25 +50,51 @@ def list_payments(
     }
 
 
+@router.get("/{payment_id}/explain")
+def explain_payment_recovery(
+    payment_id: str,
+    merchant_id: str = Depends(resolve_merchant_id),
+    db: Session = Depends(get_db),
+):
+    """Return explainable ML recovery probability, log-odds factor attributions, and guardrail decision."""
+    payment = db.query(Payment).filter(Payment.id == payment_id, Payment.merchant_id == merchant_id).first()
+    if not payment:
+        raise HTTPException(status_code=404, detail="Payment not found for merchant.")
+    return {
+        "payment_id": payment_id,
+        "merchant_id": merchant_id,
+        "lifecycle_state": payment.lifecycle_state,
+        "explanation": recommend_with_explanation(payment),
+    }
+
+
 @router.get("/{payment_id}")
-def get_payment(payment_id: str, db: Session = Depends(get_db)):
-    """Get payment details with audit trail."""
-    payment = db.query(Payment).filter(Payment.id == payment_id).first()
+def get_payment(
+    payment_id: str,
+    mask_pii: bool = Query(True),
+    merchant_id: str = Depends(resolve_merchant_id),
+    db: Session = Depends(get_db),
+):
+    """Get payment details scoped to merchant with hash-chained audit trail."""
+    payment = db.query(Payment).filter(Payment.id == payment_id, Payment.merchant_id == merchant_id).first()
     if not payment:
         return {"error": "Payment not found"}
-    
+
     # Get audit events for this payment
     events = db.query(AuditEvent).filter(
-        AuditEvent.payment_id == payment_id
+        AuditEvent.payment_id == payment_id,
+        AuditEvent.merchant_id == merchant_id,
     ).order_by(AuditEvent.timestamp.asc()).all()
-    
+
     # Get customer's other payments
     customer_payments = db.query(Payment).filter(
-        Payment.customer_id == payment.customer_id
+        Payment.customer_id == payment.customer_id,
+        Payment.merchant_id == merchant_id,
     ).order_by(Payment.created_at.desc()).limit(10).all()
-    
+
     return {
-        "payment": _payment_to_dict(payment),
+        "payment": _payment_to_dict(payment, mask_pii=mask_pii),
+        "ml_explanation": recommend_with_explanation(payment),
         "audit_trail": [
             {
                 "id": e.id,
@@ -75,20 +106,24 @@ def get_payment(payment_id: str, db: Session = Depends(get_db)):
                 "amount": e.amount,
                 "policy_check": e.policy_check,
                 "status": e.status,
+                "prev_hash": e.prev_hash,
+                "event_hash": e.event_hash,
             }
             for e in events
         ],
-        "customer_payments": [_payment_to_dict(p) for p in customer_payments],
+        "customer_payments": [_payment_to_dict(p, mask_pii=mask_pii) for p in customer_payments],
     }
 
 
-def _payment_to_dict(p):
+def _payment_to_dict(p, mask_pii: bool = True):
     return {
         "id": p.id,
+        "merchant_id": p.merchant_id,
+        "lifecycle_state": p.lifecycle_state,
         "customer_id": p.customer_id,
         "customer_name": p.customer_name,
-        "customer_email": p.customer_email,
-        "customer_phone": p.customer_phone,
+        "customer_email": mask_email(p.customer_email) if mask_pii else p.customer_email,
+        "customer_phone": mask_phone(p.customer_phone) if mask_pii else p.customer_phone,
         "amount": p.amount,
         "currency": p.currency,
         "payment_method": p.payment_method,

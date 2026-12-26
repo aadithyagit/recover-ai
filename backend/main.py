@@ -14,16 +14,19 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from database.db import Base, engine, SessionLocal
 from database.seed import seed_database
-from api import payments, recovery, audit, dashboard, escalations, settings, guardrail_tests
+from api import payments, recovery, audit, dashboard, escalations, settings, guardrail_tests, webhooks, jobs, simulator, reconciliation
+from services.security import RateLimitMiddleware
+from services.reconciliation import seed_synthetic_gateway_events
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Create tables and seed data on startup."""
+    """Create tables and seed synthetic demo data on startup."""
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
         seed_database(db)
+        seed_synthetic_gateway_events(db)
     finally:
         db.close()
     yield
@@ -31,12 +34,17 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="RecoverAI",
-    description="Autonomous AI Payment Recovery Agent",
-    version="1.0.0",
+    description=(
+        "AI-Assisted Payment Recovery Platform (Simulation Mode) with HMAC webhooks, "
+        "idempotency, SHA-256 hash-chained audit logs, interpretable ML recovery scoring, "
+        "async retry/DLQ queues, reconciliation, and deterministic safety guardrails."
+    ),
+    version="2.0.0",
     lifespan=lifespan,
 )
 
-# CORS for frontend
+# Rate limiting + security headers + CORS for local frontend
+app.add_middleware(RateLimitMiddleware, max_requests=180, window_seconds=60)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
@@ -53,6 +61,10 @@ app.include_router(audit.router, prefix="/api/audit", tags=["Audit"])
 app.include_router(escalations.router, prefix="/api/escalations", tags=["Escalations"])
 app.include_router(settings.router, prefix="/api/settings", tags=["Settings"])
 app.include_router(guardrail_tests.router, prefix="/api/guardrails", tags=["Guardrails"])
+app.include_router(webhooks.router, prefix="/api/webhooks", tags=["Webhooks"])
+app.include_router(jobs.router, prefix="/api/jobs", tags=["Async Queue"])
+app.include_router(simulator.router, prefix="/api/simulator", tags=["Simulator & ML Eval"])
+app.include_router(reconciliation.router, prefix="/api/reconciliation", tags=["Reconciliation"])
 
 
 @app.get("/api/health")
