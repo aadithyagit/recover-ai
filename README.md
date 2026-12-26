@@ -1,250 +1,103 @@
-# RecoverAI — Autonomous AI Payment Recovery Agent
+# RecoverAI — AI-Assisted Payment Recovery Platform (Simulation Mode)
 
-> An AI-powered system that detects failed payments, diagnoses failure causes, and autonomously recovers revenue using bounded, policy-safe interventions.
+[![CI](https://github.com/aadithyagit/recover-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/aadithyagit/recover-ai/actions/workflows/ci.yml)
+![Tests](https://img.shields.io/badge/tests-46%20passed-2ea44f)
+![Coverage](https://img.shields.io/badge/coverage-65%25%20overall-blue)
+![Stack](https://img.shields.io/badge/stack-Next.js%2016%20%2B%20FastAPI%20%2B%20SQLite-009688)
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-Built for the **Razorpay AI Builder Internship 2026** — Track 3: AI Revenue Recovery
-
----
-
-## 🎯 Problem
-
-Payment failures silently erode merchant revenue. Failed transactions from bank timeouts, insufficient funds, expired cards, and authentication drops often go unaddressed. Merchants lose revenue that could be recovered with timely, appropriate intervention.
-
-## 💡 Solution
-
-RecoverAI is an autonomous AI agent that closes the recovery loop:
-
-**Detect → Diagnose → Decide → Act → Verify → Measure**
-
-The agent analyzes every failed payment, classifies the failure type, considers customer history and recovery policies, selects the optimal intervention strategy, executes bounded recovery actions, and measures recovered revenue — all with complete auditability.
+> **Simulation Notice:** Built originally for **Razorpay AI Builder Internship 2026 — Track 3**. All payments, gateway settlements, and recovery metrics are **synthetic**. No real customer PII or real money ever moves in this platform.
 
 ---
 
-## ✨ Features
+## 1. Overview & Problem Statement
 
-| Feature | Description |
-|---------|------------|
-| **AI Recovery Agent** | Hybrid deterministic + LLM agent that reasons about each payment |
-| **10 Agent Tools** | Controlled functions for payment retrieval, retry, link generation, messaging, escalation |
-| **Deterministic Guardrails** | Hard-coded retry limits, amount thresholds, message caps that AI cannot bypass |
-| **Batch Processing** | Process all failed payments with one click |
-| **Recovery Dashboard** | Real-time metrics, charts, and funnel visualization |
-| **Audit Trail** | Complete log of every agent decision and action |
-| **Human Escalation** | High-value payments automatically escalated for approval |
-| **AI Insights** | Data-driven recommendations from actual recovery patterns |
-| **Guardrail Tests** | 5 test scenarios demonstrating safety rule enforcement |
-| **Demo Mode** | Full simulation without requiring API keys or real money |
-| **Razorpay Integration** | Optional test-mode API integration |
+Failed payments from bank timeouts, insufficient funds, expired cards, and OTP drops silently erode merchant revenue. Yet giving an LLM direct control over payment retries creates severe financial risk (double charges, retry storms, prompt injection, high-value mistakes).
 
----
+**RecoverAI** enforces a core fintech principle: **AI/ML recommends; deterministic guardrails decide.**
 
-## 🏗 Architecture
+## 2. Key Implemented Capabilities
 
-```
-User → Dashboard → Recovery Agent → Reasoning Layer → Tool Layer → Policy Guardrails → Recovery Execution → Audit Log → Metrics
+- **Razorpay Test-Mode Webhooks (`backend/services/webhook_service.py`):** Constant-time HMAC-SHA256 verification (`X-Razorpay-Signature`), ±300-second replay protection, event normalization (`payment.failed`/`payment.captured`/`refund.processed`), persistent idempotency keys, and out-of-order stale-event protection.
+- **SHA-256 Hash-Chained Audit Log (`backend/services/audit_chain.py`):** Append-only canonical hash chain (`prev_hash` → `event_hash`) verified via `GET /api/audit/verify` with tamper-pinpointing.
+- **Interpretable ML Recovery Scoring (`backend/ml/recovery_model.py`):** `scikit-learn` `LogisticRegression` trained on a seeded synthetic cohort (`n=1,200`, 70/15/15 split; Test ROC-AUC **`0.7523`**) exposing exact additive log-odds feature contributions (explicitly documented linear counterpart to LinearSHAP — no fake SHAP calls).
+- **Payment Lifecycle State Machine (`backend/services/state_machine.py`):** Validates `failed → diagnosed → recovery_scheduled → recovery_attempted → recovered / escalated / stopped` and rejects illegal transitions.
+- **Async Job Queue & DLQ (`backend/services/job_queue.py`):** DB-backed queue with bounded retries, exponential backoff + jitter, dead-letter queue (`dead_letter`), and `ToolExecutionLock` idempotency keys preventing duplicate tool execution.
+- **8-Scenario Event Replay Simulator (`backend/services/event_simulator.py`):** Duplicate webhook, out-of-order events, delayed stale event, invalid HMAC signature, network failure, temporary gateway failure, repeated failure→DLQ, and worker restart idempotency.
+- **Financial Reconciliation (`backend/services/reconciliation.py`):** Compares internal payment ledger against synthetic gateway events to detect missing internal/gateway records, duplicates, amount mismatches, status mismatches, and unresolved recovery attempts, with CSV export.
+- **Multi-Merchant Isolation & Policy Bounds (`backend/services/security.py`, `backend/api/settings.py`):** Hashed `X-Merchant-API-Key` scoping, PII masking by default, sliding-window rate limiting, security headers, and policy validation preventing unsafe removal of `ESCALATE`/`STOP`.
+- **AI Safety Eval Suite (`backend/tests/test_safety_eval.py`):** Tests malformed LLM JSON, unsupported tool requests, prompt injection via payment metadata, excessive retries, recovered payments, missing customer IDs, negative amounts, and high-value overrides.
+- **Next.js Dashboard:** Global **SIMULATION MODE** banner, real hash-chain-verified Audit Explorer (`/audit`), and Reconciliation page (`/reconciliation`).
+
+## 3. Architecture Diagram
+
+```mermaid
+flowchart LR
+    UI["Next.js Dashboard"] --> API["FastAPI + Rate Limit + Merchant Auth"]
+    RZP["Razorpay Test Webhook"] --> HMAC["HMAC + Replay + Idempotency"]
+    HMAC --> SM["Lifecycle State Machine"] --> CHAIN["SHA-256 Audit Chain"]
+    API --> ML["LogisticRegression Scorer"] --> STR["Strategy + Injection Guard"]
+    STR --> GRD["Deterministic Guardrails"] --> Q["Async Queue + Backoff + DLQ"]
+    API --> REC["Financial Reconciliation + CSV"]
 ```
 
-See [docs/architecture.md](docs/architecture.md) for the full architecture diagram.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the detailed diagram and design decisions.
 
-### Key Safety Design
-
-The LLM **cannot** bypass financial policies:
-1. LLM recommends an action (JSON with action, reason, confidence)
-2. Deterministic guardrails validate the recommendation
-3. If policy is violated, the guardrail **overrides** the LLM decision
-4. Each tool independently enforces its own safety checks
-
----
-
-## 🛠 Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Frontend | Next.js, TypeScript, Tailwind CSS, Recharts, Lucide Icons |
-| Backend | Python FastAPI, Uvicorn |
-| Database | SQLite (SQLAlchemy) |
-| AI | Google Gemini (with deterministic fallback) |
-| Payments | Razorpay Test API (with simulation fallback) |
-
----
-
-## 🤖 AI Agent
-
-### Tools
-- `get_payment_details()` — Retrieve payment information
-- `get_customer_history()` — Analyze customer payment patterns
-- `classify_failure()` — Deterministic failure classification
-- `check_recovery_policy()` — Verify all safety policies
-- `retry_payment()` — Execute a guarded payment retry
-- `generate_payment_link()` — Create a recovery payment link
-- `send_recovery_message()` — Send email/SMS/WhatsApp reminder
-- `schedule_retry()` — Schedule a deferred retry
-- `escalate_case()` — Escalate to human review
-- `stop_recovery()` — Stop recovery when limits are reached
-
-### Decision Flow
-1. Classify failure (deterministic)
-2. Retrieve customer history
-3. Check all recovery policies
-4. AI reasoning (LLM or deterministic fallback)
-5. Guardrail enforcement (deterministic override)
-6. Execute action via controlled tool
-7. Log to audit trail
-
----
-
-## 🛡 Guardrails
-
-| Rule | Limit | Action |
-|------|-------|--------|
-| Retry attempts | Max 3 | STOP |
-| Recovery messages | Max 2 per payment | STOP sending |
-| High-value payments | Above ₹10,000 | ESCALATE to human |
-| Repeated failures | 3+ consecutive | STOP |
-| Already recovered | Status = success | NO ACTION |
-| Invalid data | Missing/inconsistent | ESCALATE |
-
----
-
-## 📊 Metrics
-
-All metrics are **dynamically calculated** from actual data:
-
-- **Revenue at Risk** = Sum of failed payment amounts
-- **Revenue Recovered** = Sum of successfully recovered amounts
-- **Recovery Rate** = Recovered / At Risk × 100
-- **Intervention Success Rate** = Successful / Total Actions × 100
-- **Escalation Rate** = Escalated / At Risk × 100
-
----
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Python 3.11+
-- Node.js 18+
-- npm
-
-### Setup
+## 4. Quick Start (Zero Paid APIs)
 
 ```bash
-# Clone and navigate
+git clone https://github.com/aadithyagit/recover-ai.git
 cd recover-ai
+cp .env.example .env
 
-# Backend setup
+# Backend
 cd backend
-pip install -r requirements.txt
-cd ..
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
 
-# Frontend setup
+In a second terminal:
+```bash
 cd frontend
 npm install
-cd ..
-
-# Copy environment template
-copy .env.example .env
-```
-
-### Run
-
-**With Docker Compose:**
-```bash
-docker compose up --build
-```
-- Frontend: http://localhost:3000
-- Backend API & Docs: http://localhost:8000/docs
-- Health Check: http://localhost:8000/health
-
-**Windows Batch:**
-```bash
-start.bat
-```
-
-**Manual:**
-```bash
-# Terminal 1: Backend
-cd backend
-python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
-
-# Terminal 2: Frontend
-cd frontend
 npm run dev
 ```
 
-### Running Tests
+- Dashboard: `http://localhost:3000`
+- FastAPI Swagger Docs: `http://localhost:8000/docs`
+- Audit Integrity Check: `http://localhost:8000/api/audit/verify`
+- Health / Readiness: `http://localhost:8000/health` | `http://localhost:8000/ready`
+
+## 5. Testing & Verified Metrics
 
 ```bash
 cd backend
-pytest tests/ -v
+pytest tests/ --cov=. --cov-report=term-missing -q
+python ml/strategy_benchmark.py
 ```
 
-Open http://localhost:3000
+Verified on `2026-12-26` (Python 3.11.0, Windows): **`46 passed in 23.77s`**, **`65%` total backend statement coverage** (`97–100%` on `audit_chain`, `webhook_service`, `job_queue`, `event_simulator`, `reconciliation`, and `recovery_model`).
 
-### Environment Variables
+### Synthetic Strategy Comparison (`n=400`, seed=123)
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `GOOGLE_API_KEY` | No | — | Gemini API key for LLM reasoning |
-| `RAZORPAY_KEY_ID` | No | — | Razorpay test mode key |
-| `RAZORPAY_KEY_SECRET` | No | — | Razorpay test mode secret |
-| `DATABASE_URL` | No | `sqlite:///./recoverai.db` | Database connection |
+| Strategy | Sim. Recovery % | Unnecessary Retries | Escalations | Guardrail Overrides | False-Action % |
+|---|---|---|---|---|---|
+| `fixed_retry` *(no caps)* | 30.50% | 278 | 0 | 0 | 69.50% |
+| `rule_based` | 28.75% | 103 | 8 | 0 | 0.00% |
+| `ml_assisted` | 26.25% | 21 | 0 | 0 | 0.00% |
+| `ai_with_guardrails` | 24.25% *(auto)* | 31 | 17 | 36 (9.0%) | 0.00% |
 
-The application works **without any API keys** using deterministic fallback and simulation mode.
+Full analysis & assumptions: [docs/EVALUATION.md](docs/EVALUATION.md).
 
----
+## 6. Documentation Index
 
-## 🧪 Testing
+- [ARCHITECTURE.md](ARCHITECTURE.md) | [SECURITY.md](SECURITY.md) | [docs/EVALUATION.md](docs/EVALUATION.md)
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | [docs/INTERVIEW_PREPARATION.md](docs/INTERVIEW_PREPARATION.md)
+- [docs/ADR/](docs/ADR/) | [CONTRIBUTING.md](CONTRIBUTING.md) | [CHANGELOG.md](CHANGELOG.md) | [LICENSE](LICENSE)
 
-```bash
-cd backend
-python -m pytest tests/test_all.py -v
-```
+## 7. Known Limitations
 
-**20 automated tests** covering:
-- Retry limit enforcement
-- High-value payment escalation
-- Message limit enforcement
-- Already-recovered protection
-- Invalid payment detection
-- Decision engine logic
-- Failure classification
-- Metric calculations
-
----
-
-## 📸 Demo
-
-1. Dashboard loads with 500 pre-seeded payments
-2. Click "Run Recovery Agent" to process all failed payments
-3. View recovery results on dashboard
-4. Click into individual payments to see AI diagnosis
-5. Run guardrail tests to verify safety rules
-6. Check audit trail for complete action history
-
-See [docs/demo-script.md](docs/demo-script.md) for the full 5-minute demo script.
-
----
-
-## ⚠️ Limitations
-
-- Recovery actions are simulated (no real money moves in demo mode)
-- LLM integration requires a Google Gemini API key (falls back to deterministic rules)
-- Razorpay integration requires test mode credentials (falls back to simulation)
-- Single-threaded batch processing (production would use async workers)
-- No real notification delivery (messages are previewed only)
-
-## 🔮 Future Work
-
-- Real notification providers (Twilio, SendGrid, WhatsApp Business API)
-- Predictive recovery scoring using ML models
-- Real-time Razorpay webhook integration
-- Merchant-specific recovery policy configuration
-- Multi-currency support
-- Advanced analytics with cohort analysis
-- A/B testing for recovery strategies
-
----
-
-## 📝 License
-
-Built for the Razorpay AI Builder Internship 2026 submission.
+- **Simulation only:** Payment retries, links, messages, and gateway settlement rows are synthetic.
+- **No `shap` package installed:** Uses mathematically exact linear log-odds contributions from standardized `LogisticRegression` (see [ADR 002](docs/ADR/002-linear-attribution-vs-shap.md)).
+- **Frontend build / Docker not run in this local audit session:** Frontend `node_modules` and Docker Desktop daemon were inactive locally; verify with `npm run build` and `docker compose up --build` in CI/Docker.
+- **Single-process rate limiter & SQLite default:** Use Redis + PostgreSQL in multi-replica production deployments.

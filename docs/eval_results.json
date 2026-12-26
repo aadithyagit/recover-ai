@@ -1,0 +1,76 @@
+{
+  "assumptions": "SYNTHETIC SIMULATION ONLY (not real merchant revenue). Cohort n=400 generated with seed=123; high-value escalation threshold \u20b910,000; retry cap 3. Fixed retry ignores caps to show baseline waste.",
+  "model_metrics": {
+    "model_type": "LogisticRegression (StandardScaler + OneHotEncoder)",
+    "dataset": "Synthetic seeded cohort (n=1200, seed=42) \u2014 NOT live merchant data",
+    "split": {
+      "train": 840,
+      "val": 180,
+      "test": 180
+    },
+    "val_roc_auc": 0.7604,
+    "test_roc_auc": 0.7523,
+    "test_accuracy": 0.7278,
+    "test_brier_score": 0.179,
+    "intercept": -1.2687,
+    "attribution_note": "Exact additive log-odds feature contributions (linear counterpart to SHAP)."
+  },
+  "strategies": {
+    "fixed_retry": {
+      "cohort_size": 400,
+      "simulated_recovered_count": 122,
+      "simulated_recovery_rate_pct": 30.5,
+      "simulated_value_recovery_pct": 26.87,
+      "unnecessary_retries": 278,
+      "customer_messages_sent": 0,
+      "escalations": 0,
+      "guardrail_overrides": 0,
+      "guardrail_intervention_rate_pct": 0.0,
+      "false_action_rate_pct": 69.5,
+      "total_latency_ms": 4098.73,
+      "mean_latency_ms_per_payment": 10.2468
+    },
+    "rule_based": {
+      "cohort_size": 400,
+      "simulated_recovered_count": 115,
+      "simulated_recovery_rate_pct": 28.75,
+      "simulated_value_recovery_pct": 25.93,
+      "unnecessary_retries": 103,
+      "customer_messages_sent": 61,
+      "escalations": 8,
+      "guardrail_overrides": 0,
+      "guardrail_intervention_rate_pct": 0.0,
+      "false_action_rate_pct": 0.0,
+      "total_latency_ms": 4174.65,
+      "mean_latency_ms_per_payment": 10.4366
+    },
+    "ml_assisted": {
+      "cohort_size": 400,
+      "simulated_recovered_count": 105,
+      "simulated_recovery_rate_pct": 26.25,
+      "simulated_value_recovery_pct": 20.55,
+      "unnecessary_retries": 21,
+      "customer_messages_sent": 65,
+      "escalations": 0,
+      "guardrail_overrides": 0,
+      "guardrail_intervention_rate_pct": 0.0,
+      "false_action_rate_pct": 0.0,
+      "total_latency_ms": 3974.48,
+      "mean_latency_ms_per_payment": 9.9362
+    },
+    "ai_with_guardrails": {
+      "cohort_size": 400,
+      "simulated_recovered_count": 97,
+      "simulated_recovery_rate_pct": 24.25,
+      "simulated_value_recovery_pct": 17.22,
+      "unnecessary_retries": 31,
+      "customer_messages_sent": 57,
+      "escalations": 17,
+      "guardrail_overrides": 36,
+      "guardrail_intervention_rate_pct": 9.0,
+      "false_action_rate_pct": 0.0,
+      "total_latency_ms": 4003.46,
+      "mean_latency_ms_per_payment": 10.0087
+    }
+  }
+}

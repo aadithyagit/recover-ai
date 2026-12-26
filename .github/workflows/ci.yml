@@ -8,7 +8,7 @@ on:
 
 jobs:
   backend-test:
-    name: Backend Test Suite
+    name: Backend Tests, Coverage & Eval
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -31,7 +31,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run backend tests
+      - name: Run backend test suite with coverage
         working-directory: ./backend
         run: |
-          pytest tests/ -v
+          pytest tests/ --cov=. --cov-report=term-missing -v
+
+      - name: Run reproducible strategy benchmark
+        working-directory: ./backend
+        run: |
+          python ml/strategy_benchmark.py
