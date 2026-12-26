@@ -79,8 +79,10 @@ def take_escalation_action(payment_id: str, body: EscalationAction, db: Session 
     else:
         return {"error": "Invalid action"}
     
-    # Record audit event
-    audit = AuditEvent(
+    # Record tamper-evident SHA-256 hash-chained audit event
+    from services.audit_chain import append_chained_audit_event
+    append_chained_audit_event(
+        db=db,
         payment_id=payment_id,
         agent_action=f"HUMAN_{body.action.upper()}",
         reason=body.notes or f"Human {body.action} escalation",
@@ -89,8 +91,7 @@ def take_escalation_action(payment_id: str, body: EscalationAction, db: Session 
         amount=payment.amount if body.action == "resolve" else 0,
         policy_check="Human review completed",
         status=payment.recovery_status,
+        merchant_id=payment.merchant_id or "merch_demo",
     )
-    db.add(audit)
-    db.commit()
     
     return {"success": True, "payment_id": payment_id, "action": body.action, "status": payment.recovery_status}

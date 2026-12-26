@@ -32,16 +32,24 @@ export default function AuditPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const fetchAuditData = async () => {
+    const [listRes, verifyRes] = await Promise.all([
+      api.get('/audit'),
+      api.get('/audit/verify'),
+    ]);
+    return {
+      events: (listRes.events || []) as AuditRow[],
+      chain: verifyRes as ChainStatus,
+    };
+  };
+
   const loadAudit = async () => {
     setLoading(true);
     setError(null);
     try {
-      const [listRes, verifyRes] = await Promise.all([
-        api.get('/audit'),
-        api.get('/audit/verify'),
-      ]);
-      setEvents(listRes.events || []);
-      setChain(verifyRes);
+      const data = await fetchAuditData();
+      setEvents(data.events);
+      setChain(data.chain);
     } catch {
       setError('Backend API unavailable. Start FastAPI on port 8000 to inspect hash-chained audit events.');
     } finally {
@@ -50,7 +58,22 @@ export default function AuditPage() {
   };
 
   useEffect(() => {
-    loadAudit();
+    let active = true;
+    fetchAuditData()
+      .then((data) => {
+        if (!active) return;
+        setEvents(data.events);
+        setChain(data.chain);
+        setLoading(false);
+      })
+      .catch(() => {
+        if (!active) return;
+        setError('Backend API unavailable. Start FastAPI on port 8000 to inspect hash-chained audit events.');
+        setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (

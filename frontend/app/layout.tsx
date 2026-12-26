@@ -64,7 +64,7 @@ export default function RootLayout({
   );
 }
 
-function SidebarLink({ href, icon: Icon, children }: { href: string; icon: any; children: React.ReactNode }) {
+function SidebarLink({ href, icon: Icon, children }: { href: string; icon: React.ComponentType<{ className?: string }>; children: React.ReactNode }) {
   return (
     <Link 
       href={href} 

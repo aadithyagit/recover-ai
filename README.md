@@ -68,7 +68,17 @@ npm run dev
 - Audit Integrity Check: `http://localhost:8000/api/audit/verify`
 - Health / Readiness: `http://localhost:8000/health` | `http://localhost:8000/ready`
 
-## 5. Testing & Verified Metrics
+## 5. Screenshots (Captured from Live Docker Compose Stack)
+
+| Recovery Dashboard (Synthetic Batch) | SHA-256 Audit Explorer (152/152 Verified) |
+|:---:|:---:|
+| ![RecoverAI Dashboard](docs/screenshots/dashboard.png) | ![RecoverAI Audit Explorer](docs/screenshots/audit.png) |
+
+| Financial Reconciliation (Synthetic) | Guardrails Verification |
+|:---:|:---:|
+| ![RecoverAI Reconciliation](docs/screenshots/reconciliation.png) | ![RecoverAI Guardrails](docs/screenshots/guardrails.png) |
+
+## 6. Testing & Verified Metrics
 
 ```bash
 cd backend
@@ -76,7 +86,10 @@ pytest tests/ --cov=. --cov-report=term-missing -q
 python ml/strategy_benchmark.py
 ```
 
-Verified on `2026-12-26` (Python 3.11.0, Windows): **`46 passed in 23.77s`**, **`65%` total backend statement coverage** (`97–100%` on `audit_chain`, `webhook_service`, `job_queue`, `event_simulator`, `reconciliation`, and `recovery_model`).
+Verified on `2026-12-26`:
+- **Backend tests:** **`46 passed in 23.06s`**, **`65%` total backend statement coverage** (`97–100%` on `audit_chain`, `webhook_service`, `job_queue`, `event_simulator`, `reconciliation`, and `recovery_model`).
+- **Frontend quality & build:** ESLint **`0` errors / `0` warnings**, Next.js `16.3.3` Turbopack production build clean (all 12 routes compiled).
+- **Live Docker Compose stack:** `recoverai-backend` healthy + `recoverai-frontend` HTTP `200`; live batch recovery processed synthetic payments with **`152/152` SHA-256 hash-chained audit records verified intact** (`0` legacy unhashed rows after routing all 7 write paths through `append_chained_audit_event`).
 
 ### Synthetic Strategy Comparison (`n=400`, seed=123)
 
@@ -89,15 +102,15 @@ Verified on `2026-12-26` (Python 3.11.0, Windows): **`46 passed in 23.77s`**, **
 
 Full analysis & assumptions: [docs/EVALUATION.md](docs/EVALUATION.md).
 
-## 6. Documentation Index
+## 7. Documentation Index
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) | [SECURITY.md](SECURITY.md) | [docs/EVALUATION.md](docs/EVALUATION.md)
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | [docs/INTERVIEW_PREPARATION.md](docs/INTERVIEW_PREPARATION.md)
 - [docs/ADR/](docs/ADR/) | [CONTRIBUTING.md](CONTRIBUTING.md) | [CHANGELOG.md](CHANGELOG.md) | [LICENSE](LICENSE)
 
-## 7. Known Limitations
+## 8. Known Limitations
 
 - **Simulation only:** Payment retries, links, messages, and gateway settlement rows are synthetic.
 - **No `shap` package installed:** Uses mathematically exact linear log-odds contributions from standardized `LogisticRegression` (see [ADR 002](docs/ADR/002-linear-attribution-vs-shap.md)).
-- **Frontend build / Docker not run in this local audit session:** Frontend `node_modules` and Docker Desktop daemon were inactive locally; verify with `npm run build` and `docker compose up --build` in CI/Docker.
+- **Transitive npm audit notices:** Frontend Docker build reports upstream transitive advisories in Next.js/ESLint deps; tracked for upgrade rather than applying breaking `--force` bumps.
 - **Single-process rate limiter & SQLite default:** Use Redis + PostgreSQL in multi-replica production deployments.

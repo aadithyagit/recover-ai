@@ -180,19 +180,17 @@ def retry_payment(db: Session, payment_id: str) -> dict:
     else:
         payment.recovery_status = "failed"
     
-    # Record audit
-    audit = AuditEvent(
-        payment_id=payment_id,
-        agent_action="RETRY_PAYMENT",
+    # Record tamper-evident SHA-256 hash-chained audit
+    record_audit_event(
+        db, payment_id, "RETRY_PAYMENT",
         reason=f"Retry attempt {payment.attempt_count} for {payment.failure_category} failure",
-        tool_called="retry_payment",
+        tool="retry_payment",
         result="success" if result["success"] else "failed",
         amount=payment.amount if result["success"] else 0,
-        policy_check=f"Retry {payment.attempt_count}/{guardrails.retry_limit}, Amount ₹{payment.amount:,.2f}",
+        policy=f"Retry {payment.attempt_count}/{guardrails.retry_limit}, Amount ₹{payment.amount:,.2f}",
         status=payment.recovery_status,
+        merchant_id=payment.merchant_id or "merch_demo",
     )
-    db.add(audit)
-    db.commit()
     
     result["payment_id"] = payment_id
     result["attempt_count"] = payment.attempt_count
@@ -235,18 +233,16 @@ def generate_payment_link(db: Session, payment_id: str) -> dict:
     else:
         payment.recovery_status = "in_progress"
     
-    audit = AuditEvent(
-        payment_id=payment_id,
-        agent_action="GENERATE_PAYMENT_LINK",
+    record_audit_event(
+        db, payment_id, "GENERATE_PAYMENT_LINK",
         reason=f"Payment link generated for {payment.failure_category} failure",
-        tool_called="generate_payment_link",
+        tool="generate_payment_link",
         result="success" if result["success"] else "pending",
         amount=payment.amount if result["success"] else 0,
-        policy_check=f"Amount ₹{payment.amount:,.2f} within threshold",
+        policy=f"Amount ₹{payment.amount:,.2f} within threshold",
         status=payment.recovery_status,
+        merchant_id=payment.merchant_id or "merch_demo",
     )
-    db.add(audit)
-    db.commit()
     
     result["payment_id"] = payment_id
     return result
@@ -282,18 +278,16 @@ def send_recovery_message(db: Session, payment_id: str, channel: str = "email") 
     else:
         payment.recovery_status = "in_progress"
     
-    audit = AuditEvent(
-        payment_id=payment_id,
-        agent_action="SEND_RECOVERY_MESSAGE",
+    record_audit_event(
+        db, payment_id, "SEND_RECOVERY_MESSAGE",
         reason=f"Recovery {channel} sent for {payment.failure_category} failure",
-        tool_called="send_recovery_message",
+        tool="send_recovery_message",
         result="success" if result["success"] else "sent",
         amount=payment.amount if result["success"] else 0,
-        policy_check=f"Messages {payment.recovery_messages_sent}/{guardrails.message_limit}",
+        policy=f"Messages {payment.recovery_messages_sent}/{guardrails.message_limit}",
         status=payment.recovery_status,
+        merchant_id=payment.merchant_id or "merch_demo",
     )
-    db.add(audit)
-    db.commit()
     
     result["payment_id"] = payment_id
     return result
@@ -311,18 +305,16 @@ def schedule_retry(db: Session, payment_id: str) -> dict:
     payment.recovery_status = "in_progress"
     payment.recovery_action = "scheduled_retry"
     
-    audit = AuditEvent(
-        payment_id=payment_id,
-        agent_action="SCHEDULE_RETRY",
+    record_audit_event(
+        db, payment_id, "SCHEDULE_RETRY",
         reason=f"Retry scheduled for {payment.failure_category} failure",
-        tool_called="schedule_retry",
+        tool="schedule_retry",
         result="scheduled",
         amount=0,
-        policy_check="Scheduled for later execution",
+        policy="Scheduled for later execution",
         status="in_progress",
+        merchant_id=payment.merchant_id or "merch_demo",
     )
-    db.add(audit)
-    db.commit()
     
     result["payment_id"] = payment_id
     return result
@@ -350,18 +342,16 @@ def escalate_case(db: Session, payment_id: str, reason: str = "") -> dict:
     else:
         payment.escalation_priority = "medium"
     
-    audit = AuditEvent(
-        payment_id=payment_id,
-        agent_action="ESCALATE_CASE",
+    record_audit_event(
+        db, payment_id, "ESCALATE_CASE",
         reason=reason,
-        tool_called="escalate_case",
+        tool="escalate_case",
         result="escalated",
         amount=payment.amount,
-        policy_check=f"Priority: {payment.escalation_priority}",
+        policy=f"Priority: {payment.escalation_priority}",
         status="escalated",
+        merchant_id=payment.merchant_id or "merch_demo",
     )
-    db.add(audit)
-    db.commit()
     
     return {
         "success": True,
@@ -383,18 +373,16 @@ def stop_recovery(db: Session, payment_id: str, reason: str = "") -> dict:
     payment.recovery_reason = reason or "Recovery stopped by policy"
     payment.recovery_completed_at = datetime.utcnow()
     
-    audit = AuditEvent(
-        payment_id=payment_id,
-        agent_action="STOP_RECOVERY",
+    record_audit_event(
+        db, payment_id, "STOP_RECOVERY",
         reason=reason,
-        tool_called="stop_recovery",
+        tool="stop_recovery",
         result="stopped",
         amount=0,
-        policy_check="Recovery terminated",
+        policy="Recovery terminated",
         status="stopped",
+        merchant_id=payment.merchant_id or "merch_demo",
     )
-    db.add(audit)
-    db.commit()
     
     return {
         "success": True,

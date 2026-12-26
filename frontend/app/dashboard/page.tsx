@@ -1,43 +1,74 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { api } from '@/lib/api';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Cell } from 'recharts';
 import { CreditCard, AlertCircle, TrendingUp, ShieldAlert, PauseCircle, Activity, Bot, Play, IndianRupee, CheckCircle, Clock } from 'lucide-react';
+
+interface DashboardMetrics {
+  total_payments?: number;
+  failed_payments?: number;
+  revenue_at_risk?: number;
+  revenue_recovered?: number;
+  recovery_rate?: number;
+  escalated_count?: number;
+  stopped_count?: number;
+  audit_events?: number;
+  policy_violations?: number;
+  intervention_success_rate?: number;
+  escalation_rate?: number;
+}
+
+interface ChartResponse {
+  funnel?: Array<{ stage: string; count: number }>;
+  failure_types?: Array<{ category: string; count: number; amount: number }>;
+  performance?: Array<{ strategy: string; total: number; successful: number; success_rate: number }>;
+}
+
+interface BatchResult {
+  total_analyzed?: number;
+  actioned?: number;
+  recovered_amount?: number;
+  escalated?: number;
+  recovery_rate?: number;
+  error?: string;
+}
 
 const formatCurrency = (val: number) =>
   '₹' + new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(val);
 
 export default function Dashboard() {
-  const [metrics, setMetrics] = useState<any>(null);
-  const [charts, setCharts] = useState<any>(null);
+  const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
+  const [charts, setCharts] = useState<ChartResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [batchRunning, setBatchRunning] = useState(false);
   const [demoRunning, setDemoRunning] = useState(false);
-  const [batchResult, setBatchResult] = useState<any>(null);
+  const [batchResult, setBatchResult] = useState<BatchResult | null>(null);
 
   const fetchData = () => {
     Promise.all([
       api.get('/dashboard/metrics').catch(() => null),
-      api.get('/dashboard/charts').catch(() => null)
+      api.get('/dashboard/charts').catch(() => null),
     ]).then(([mRes, cRes]) => {
-      if (mRes) setMetrics(mRes);
-      if (cRes) setCharts(cRes);
+      if (mRes) setMetrics(mRes as DashboardMetrics);
+      if (cRes) setCharts(cRes as ChartResponse);
       setLoading(false);
     });
   };
 
-  useEffect(() => { fetchData(); }, []);
+  useEffect(() => {
+    fetchData();
+  }, []);
 
   const runBatch = async () => {
     setBatchRunning(true);
     setBatchResult(null);
     try {
-      const result = await api.post('/recovery/batch');
+      const result = (await api.post('/recovery/batch')) as BatchResult;
       setBatchResult(result);
-      fetchData(); // Refresh metrics
-    } catch (e) {
-      setBatchResult({ error: 'Failed to run batch recovery' });
+      fetchData();
+    } catch {
+      setBatchResult({ error: 'Failed to run batch recovery. Ensure FastAPI is running on port 8000.' });
     }
     setBatchRunning(false);
   };
@@ -47,33 +78,36 @@ export default function Dashboard() {
     try {
       await api.post('/recovery/demo');
       fetchData();
-    } catch (e) { }
+    } catch {
+      setBatchResult({ error: 'Failed to run demo scenario. Ensure FastAPI is running on port 8000.' });
+    }
     setDemoRunning(false);
   };
 
-  if (loading) return (
-    <div className="flex items-center justify-center h-64">
-      <div className="text-gray-400 flex items-center gap-3">
-        <div className="animate-spin rounded-full h-5 w-5 border-2 border-blue-500 border-t-transparent"></div>
-        Loading dashboard...
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <div className="text-gray-400 flex items-center gap-3">
+          <div className="animate-spin rounded-full h-5 w-5 border-2 border-blue-500 border-t-transparent"></div>
+          Loading dashboard...
+        </div>
       </div>
-    </div>
-  );
+    );
+  }
 
-  const m = metrics || {};
-  const funnelData = charts?.funnel?.map((d: any) => ({ name: d.stage, value: d.count })) || [];
-  const failureData = charts?.failure_types?.map((d: any) => ({ name: d.category, count: d.count, amount: d.amount })) || [];
-  const performanceData = charts?.performance?.map((d: any) => ({ name: d.strategy, total: d.total, successful: d.successful, rate: d.success_rate })) || [];
+  const m: DashboardMetrics = metrics || {};
+  const funnelData = charts?.funnel?.map((d) => ({ name: d.stage, value: d.count })) || [];
+  const failureData = charts?.failure_types?.map((d) => ({ name: d.category, count: d.count, amount: d.amount })) || [];
+  const performanceData = charts?.performance?.map((d) => ({ name: d.strategy, total: d.total, successful: d.successful, rate: d.success_rate })) || [];
 
   const FUNNEL_COLORS = ['#ef4444', '#f59e0b', '#3b82f6', '#10b981'];
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-3">
         <div>
           <h2 className="text-2xl font-semibold text-white">Recovery Dashboard</h2>
-          <p className="text-sm text-gray-500 mt-1">Real-time payment recovery analytics • Simulated Demo Mode</p>
+          <p className="text-sm text-gray-500 mt-1">Payment recovery analytics • Synthetic Simulation Mode</p>
         </div>
         <div className="flex gap-3">
           <button
@@ -95,29 +129,33 @@ export default function Dashboard() {
             {demoRunning ? (
               <><div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></div> Running...</>
             ) : (
-              <><Play className="w-4 h-4" /> Run Investor Demo</>
+              <><Play className="w-4 h-4" /> Run Demo Scenario</>
             )}
           </button>
         </div>
       </div>
 
-      {/* Batch Result Banner */}
+      {batchResult?.error && (
+        <div className="bg-rose-500/10 border border-rose-500/30 rounded-xl p-4 text-sm text-rose-300">
+          {batchResult.error}
+        </div>
+      )}
+
       {batchResult && !batchResult.error && (
         <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4">
           <div className="flex items-center gap-2 text-emerald-400 font-medium mb-2">
-            <CheckCircle className="w-5 h-5" /> Recovery Agent Complete
+            <CheckCircle className="w-5 h-5" /> Recovery Agent Complete (Simulated)
           </div>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-sm">
-            <div><span className="text-gray-400">Analyzed:</span> <span className="text-white font-medium">{batchResult.total_analyzed}</span></div>
-            <div><span className="text-gray-400">Actioned:</span> <span className="text-white font-medium">{batchResult.actioned}</span></div>
-            <div><span className="text-gray-400">Recovered:</span> <span className="text-emerald-400 font-medium">{formatCurrency(batchResult.recovered_amount)}</span></div>
-            <div><span className="text-gray-400">Escalated:</span> <span className="text-amber-400 font-medium">{batchResult.escalated}</span></div>
-            <div><span className="text-gray-400">Rate:</span> <span className="text-blue-400 font-medium">{batchResult.recovery_rate}%</span></div>
+            <div><span className="text-gray-400">Analyzed:</span> <span className="text-white font-medium">{batchResult.total_analyzed ?? 0}</span></div>
+            <div><span className="text-gray-400">Actioned:</span> <span className="text-white font-medium">{batchResult.actioned ?? 0}</span></div>
+            <div><span className="text-gray-400">Recovered:</span> <span className="text-emerald-400 font-medium">{formatCurrency(batchResult.recovered_amount ?? 0)}</span></div>
+            <div><span className="text-gray-400">Escalated:</span> <span className="text-amber-400 font-medium">{batchResult.escalated ?? 0}</span></div>
+            <div><span className="text-gray-400">Rate:</span> <span className="text-blue-400 font-medium">{batchResult.recovery_rate ?? 0}%</span></div>
           </div>
         </div>
       )}
 
-      {/* Stat Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard title="Total Payments" value={m.total_payments?.toLocaleString('en-IN') || '0'} icon={CreditCard} />
         <StatCard title="Failed Payments" value={m.failed_payments?.toLocaleString('en-IN') || '0'} icon={AlertCircle} color="text-rose-400" />
@@ -129,7 +167,6 @@ export default function Dashboard() {
         <StatCard title="Audit Events" value={String(m.audit_events || 0)} icon={Clock} />
       </div>
 
-      {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <ChartCard title="Recovery Funnel">
           {funnelData.length > 0 ? (
@@ -140,8 +177,8 @@ export default function Dashboard() {
                 <YAxis stroke="#6b7280" fontSize={12} tickLine={false} axisLine={false} />
                 <Tooltip cursor={{ fill: '#1f2937' }} contentStyle={{ backgroundColor: '#111827', borderColor: '#374151', borderRadius: '8px', color: '#fff' }} />
                 <Bar dataKey="value" radius={[6, 6, 0, 0]}>
-                  {funnelData.map((_: any, i: number) => (
-                    <Cell key={i} fill={FUNNEL_COLORS[i % FUNNEL_COLORS.length]} />
+                  {funnelData.map((entry, i) => (
+                    <Cell key={`${entry.name}-${i}`} fill={FUNNEL_COLORS[i % FUNNEL_COLORS.length]} />
                   ))}
                 </Bar>
               </BarChart>
@@ -156,8 +193,15 @@ export default function Dashboard() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" horizontal={false} />
                 <XAxis type="number" stroke="#6b7280" fontSize={12} tickLine={false} axisLine={false} />
                 <YAxis dataKey="name" type="category" stroke="#6b7280" fontSize={11} tickLine={false} axisLine={false} width={110} />
-                <Tooltip cursor={{ fill: '#1f2937' }} contentStyle={{ backgroundColor: '#111827', borderColor: '#374151', borderRadius: '8px', color: '#fff' }}
-                  formatter={(value: any, name: string) => [name === 'amount' ? formatCurrency(value) : value, name === 'amount' ? 'Amount' : 'Count']} />
+                <Tooltip
+                  cursor={{ fill: '#1f2937' }}
+                  contentStyle={{ backgroundColor: '#111827', borderColor: '#374151', borderRadius: '8px', color: '#fff' }}
+                  formatter={(value, name) => {
+                    const num = typeof value === 'number' ? value : Number(value ?? 0);
+                    const key = String(name ?? '');
+                    return [key === 'amount' ? formatCurrency(num) : num, key === 'amount' ? 'Amount' : 'Count'];
+                  }}
+                />
                 <Bar dataKey="count" fill="#f59e0b" radius={[0, 6, 6, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -180,14 +224,13 @@ export default function Dashboard() {
         </ChartCard>
       </div>
 
-      {/* Bottom Stats */}
       <div className="bg-[#111827] border border-gray-800 rounded-xl p-5">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="h-3 w-3 rounded-full bg-emerald-500 animate-pulse"></div>
-            <span className="text-sm text-gray-400">Agent Status: <span className="text-emerald-400 font-medium">ACTIVE</span></span>
+            <span className="text-sm text-gray-400">Agent Status: <span className="text-emerald-400 font-medium">SIMULATION READY</span></span>
           </div>
-          <div className="flex gap-6 text-sm text-gray-400">
+          <div className="flex flex-wrap gap-6 text-sm text-gray-400">
             <span>Policy Violations: <span className="text-white font-medium">{m.policy_violations || 0}</span></span>
             <span>Intervention Success: <span className="text-white font-medium">{m.intervention_success_rate || 0}%</span></span>
             <span>Escalation Rate: <span className="text-white font-medium">{m.escalation_rate || 0}%</span></span>
@@ -198,7 +241,19 @@ export default function Dashboard() {
   );
 }
 
-function StatCard({ title, value, icon: Icon, color = "text-blue-400", subtitle }: { title: string, value: string, icon: any, color?: string, subtitle?: string }) {
+function StatCard({
+  title,
+  value,
+  icon: Icon,
+  color = 'text-blue-400',
+  subtitle,
+}: {
+  title: string;
+  value: string;
+  icon: React.ComponentType<{ className?: string }>;
+  color?: string;
+  subtitle?: string;
+}) {
   return (
     <div className="bg-[#111827] border border-gray-800 rounded-xl p-5 flex items-start justify-between hover:border-gray-700 transition-colors">
       <div>
@@ -213,7 +268,7 @@ function StatCard({ title, value, icon: Icon, color = "text-blue-400", subtitle 
   );
 }
 
-function ChartCard({ title, children }: { title: string, children: React.ReactNode }) {
+function ChartCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="bg-[#111827] border border-gray-800 rounded-xl p-5">
       <h3 className="text-sm font-medium text-gray-400 mb-4">{title}</h3>
